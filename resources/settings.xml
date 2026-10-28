@@ -1,21 +1,119 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<settings>
-    <category label="Favourites">
-        <setting id="fav_path_backup" type="folder" source="files" option="writeable" default="" label="Backup/Restore path (file manager sources)"/>
-        <setting id="fav_backup" type="action" label="Backup favourites" enable="true" option="close" action="RunPlugin(plugin://plugin.video.cb20/?tool=fav-backup)" />
-        <setting id="fav_restore" type="action" label="Restore favourites" enable="true" option="close" action="RunPlugin(plugin://plugin.video.cb20/?tool=fav-restore)" />        
-    </category>
-    <category label="Thumbnails">
-        <setting id="del_thumbs_on_startup" type="bool" default="false" label="Delete thumbnails every time you open a list"/>
-    </category>
-    <category label="Scraper">
-        <setting id="request_timeout" type="slider" label="Request Timeout - Time to wait for the response of a request" option="int" range="1,1,30" default="5" />
-    </category>
-    <category label="Cams">
-        <setting id="cam_list_limit" type="enum" default="4" values="10|25|50|75|100" label="Max number of cams per page" />
-    </category>
-    <category label="Tags">
-        <setting id="tag_sort_by" type="enum" default="1" values="Name|Rooms|Viewers" label="Filter tag list by name, room or viewer count" />
-        <setting id="tag_list_limit" type="enum" default="4" values="10|25|50|75|100" label="Max number of tags per page" />
-    </category>
+<settings version="1">
+    <section id="plugin.video.cb20">
+        <category id="favourites" label="30010">
+            <group id="1">
+                <setting id="fav_path_backup" type="path" label="30011">
+                    <level>0</level>
+                    <default/>
+                    <constraints>
+                        <sources>
+                            <source>files</source>
+                        </sources>
+                        <writable>true</writable>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="button" format="path">
+                        <heading>30011</heading>
+                    </control>
+                </setting>
+                <setting id="fav_backup" type="action" label="30012">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.cb20/?tool=fav-backup)</data>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="button" format="action">
+                        <close>true</close>
+                    </control>
+                </setting>
+                <setting id="fav_restore" type="action" label="30013">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.cb20/?tool=fav-restore)</data>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="button" format="action">
+                        <close>true</close>
+                    </control>
+                </setting>
+            </group>
+        </category>
+        <category id="thumbnails" label="30020">
+            <group id="1">
+                <setting id="del_thumbs_on_startup" type="boolean" label="30021">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
+            </group>
+        </category>
+        <category id="scraper" label="30030">
+            <group id="1">
+                <setting id="request_timeout" type="integer" label="30031">
+                    <level>0</level>
+                    <default>5</default>
+                    <constraints>
+                        <minimum>1</minimum>
+                        <step>1</step>
+                        <maximum>30</maximum>
+                    </constraints>
+                    <control type="slider" format="integer">
+                        <popup>false</popup>
+                    </control>
+                </setting>
+            </group>
+        </category>
+        <category id="cams" label="30040">
+            <group id="1">
+                <!-- Stored value is the list index, addon.py maps it to CAM_LIST_LIMITS -->
+                <setting id="cam_list_limit" type="integer" label="30041">
+                    <level>0</level>
+                    <default>4</default>
+                    <constraints>
+                        <options>
+                            <option label="30100">0</option>
+                            <option label="30101">1</option>
+                            <option label="30102">2</option>
+                            <option label="30103">3</option>
+                            <option label="30104">4</option>
+                        </options>
+                    </constraints>
+                    <control type="spinner" format="string"/>
+                </setting>
+            </group>
+        </category>
+        <category id="tags" label="30050">
+            <group id="1">
+                <!-- Stored value is the list index, addon.py maps it to TAG_SORT_BY_OPTIONS -->
+                <setting id="tag_sort_by" type="integer" label="30051">
+                    <level>0</level>
+                    <default>1</default>
+                    <constraints>
+                        <options>
+                            <option label="30110">0</option>
+                            <option label="30111">1</option>
+                            <option label="30112">2</option>
+                        </options>
+                    </constraints>
+                    <control type="spinner" format="string"/>
+                </setting>
+                <!-- Stored value is the list index, addon.py maps it to TAG_LIST_LIMITS -->
+                <setting id="tag_list_limit" type="integer" label="30052">
+                    <level>0</level>
+                    <default>4</default>
+                    <constraints>
+                        <options>
+                            <option label="30100">0</option>
+                            <option label="30101">1</option>
+                            <option label="30102">2</option>
+                            <option label="30103">3</option>
+                            <option label="30104">4</option>
+                        </options>
+                    </constraints>
+                    <control type="spinner" format="string"/>
+                </setting>
+            </group>
+        </category>
+    </section>
 </settings>

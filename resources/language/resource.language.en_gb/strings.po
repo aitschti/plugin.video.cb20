@@ -18,3 +18,87 @@ msgstr ""
 msgctxt "#30000"
 msgid "Enable Debugging [Log errors]"
 msgstr ""
+
+msgctxt "#30010"
+msgid "Favourites"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Backup/Restore path (file manager sources)"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Backup favourites"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Restore favourites"
+msgstr ""
+
+msgctxt "#30020"
+msgid "Thumbnails"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Delete thumbnails every time you open a list"
+msgstr ""
+
+msgctxt "#30030"
+msgid "Scraper"
+msgstr ""
+
+msgctxt "#30031"
+msgid "Request Timeout - Time to wait for the response of a request"
+msgstr ""
+
+msgctxt "#30040"
+msgid "Cams"
+msgstr ""
+
+msgctxt "#30041"
+msgid "Max number of cams per page"
+msgstr ""
+
+msgctxt "#30050"
+msgid "Tags"
+msgstr ""
+
+msgctxt "#30051"
+msgid "Filter tag list by name, room or viewer count"
+msgstr ""
+
+msgctxt "#30052"
+msgid "Max number of tags per page"
+msgstr ""
+
+msgctxt "#30100"
+msgid "10"
+msgstr ""
+
+msgctxt "#30101"
+msgid "25"
+msgstr ""
+
+msgctxt "#30102"
+msgid "50"
+msgstr ""
+
+msgctxt "#30103"
+msgid "75"
+msgstr ""
+
+msgctxt "#30104"
+msgid "100"
+msgstr ""
+
+msgctxt "#30110"
+msgid "Name"
+msgstr ""
+
+msgctxt "#30111"
+msgid "Rooms"
+msgstr ""
+
+msgctxt "#30112"
+msgid "Viewers"
+msgstr ""
