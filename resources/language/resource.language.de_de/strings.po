@@ -67,6 +67,30 @@ msgctxt "#30052"
 msgid "Max number of tags per page"
 msgstr "Maximale Anzahl Tags pro Seite"
 
+msgctxt "#30060"
+msgid "Language"
+msgstr "Sprache"
+
+msgctxt "#30061"
+msgid "Add-on language"
+msgstr "Sprache des Add-ons"
+
+msgctxt "#30062"
+msgid "Kodi default"
+msgstr "Kodi-Standard"
+
+msgctxt "#30063"
+msgid "English"
+msgstr "English"
+
+msgctxt "#30064"
+msgid "Deutsch"
+msgstr "Deutsch"
+
+msgctxt "#30065"
+msgid "Language of the add-on's menus, lists and dialogs. This settings dialog always uses the Kodi language."
+msgstr "Sprache der Menüs, Listen und Dialoge des Add-ons. Dieser Einstellungsdialog erscheint immer in der Kodi-Sprache."
+
 msgctxt "#30110"
 msgid "Name"
 msgstr "Name"
