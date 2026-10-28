@@ -126,6 +126,7 @@
                             <option label="30062">0</option>
                             <option label="30063">1</option>
                             <option label="30064">2</option>
+                            <option label="30066">3</option>
                         </options>
                     </constraints>
                     <control type="spinner" format="string"/>

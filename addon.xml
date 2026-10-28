@@ -26,10 +26,13 @@ All changes on GitHub: https://github.com/aitschti/plugin.video.cb20
         <email>burnermail2@posteo.de</email>
         <summary lang="en_GB">Chaturbate for Kodi 20+</summary>
         <summary lang="de_DE">Chaturbate für Kodi 20+</summary>
+        <summary lang="es_ES">Chaturbate para Kodi 20+</summary>
         <description lang="en_GB">Chaturbate streaming for Kodi 20+</description>
         <description lang="de_DE">Chaturbate streaming für Kodi 20+</description>
+        <description lang="es_ES">Chaturbate streaming para Kodi 20+</description>
         <disclaimer lang="en_GB">(c) 2026 aitschti</disclaimer>
         <disclaimer lang="de_DE">(c) 2026 aitschti</disclaimer>
+        <disclaimer lang="es_ES">(c) 2026 aitschti</disclaimer>
         <reuselanguageinvoker>false</reuselanguageinvoker>
     </extension>
 </addon>

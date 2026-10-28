@@ -115,6 +115,10 @@ msgctxt "#30065"
 msgid "Language of the add-on's menus, lists and dialogs. This settings dialog always uses the Kodi language."
 msgstr ""
 
+msgctxt "#30066"
+msgid "Español"
+msgstr ""
+
 msgctxt "#30100"
 msgid "10"
 msgstr ""

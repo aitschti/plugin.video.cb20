@@ -12,7 +12,7 @@ import xbmcaddon
 ADDON_NAME = "plugin.video.cb20"
 LANG_SETTING = "ui_language"
 # Index = value of setting ui_language (0 = Kodi default)
-LANG_FOLDERS = (None, "resource.language.en_gb", "resource.language.de_de")
+LANG_FOLDERS = (None, "resource.language.en_gb", "resource.language.de_de", "resource.language.es_es")
 
 _ADDON = xbmcaddon.Addon(id=ADDON_NAME)
 _LANG_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "language")
