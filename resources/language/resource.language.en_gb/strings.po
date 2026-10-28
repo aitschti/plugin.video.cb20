@@ -20,7 +20,7 @@ msgid "Favourites"
 msgstr ""
 
 msgctxt "#30011"
-msgid "Backup/Restore path (file manager sources)"
+msgid "Backup folder"
 msgstr ""
 
 msgctxt "#30012"
@@ -31,12 +31,28 @@ msgctxt "#30013"
 msgid "Restore favourites"
 msgstr ""
 
+msgctxt "#30014"
+msgid "Folder for the favourites backup file. Choose a writable source from the file manager."
+msgstr ""
+
+msgctxt "#30015"
+msgid "Saves the favourites to the backup folder. An existing backup is overwritten."
+msgstr ""
+
+msgctxt "#30016"
+msgid "Replaces the current favourites with the backup from the backup folder."
+msgstr ""
+
 msgctxt "#30020"
 msgid "Thumbnails"
 msgstr ""
 
 msgctxt "#30021"
-msgid "Delete thumbnails every time you open a list"
+msgid "Always fresh thumbnails"
+msgstr ""
+
+msgctxt "#30022"
+msgid "Deletes cached preview images every time a list is opened. Shows current pictures, but sends more requests to the website."
 msgstr ""
 
 msgctxt "#30030"
@@ -44,7 +60,11 @@ msgid "Scraper"
 msgstr ""
 
 msgctxt "#30031"
-msgid "Request Timeout - Time to wait for the response of a request"
+msgid "Timeout"
+msgstr ""
+
+msgctxt "#30032"
+msgid "How long to wait for a response from the website before giving up (seconds)."
 msgstr ""
 
 msgctxt "#30040"
@@ -52,7 +72,11 @@ msgid "Cams"
 msgstr ""
 
 msgctxt "#30041"
-msgid "Max number of cams per page"
+msgid "Cams per page"
+msgstr ""
+
+msgctxt "#30042"
+msgid "Number of cams per page in the cam lists. More cams take longer to load."
 msgstr ""
 
 msgctxt "#30050"
@@ -60,11 +84,19 @@ msgid "Tags"
 msgstr ""
 
 msgctxt "#30051"
-msgid "Filter tag list by name, room or viewer count"
+msgid "Sort tags by"
 msgstr ""
 
 msgctxt "#30052"
-msgid "Max number of tags per page"
+msgid "Tags per page"
+msgstr ""
+
+msgctxt "#30053"
+msgid "Order of the tag list: alphabetically by name, or by number of rooms or viewers (highest first)."
+msgstr ""
+
+msgctxt "#30054"
+msgid "Number of tags per page in the tag lists."
 msgstr ""
 
 msgctxt "#30060"

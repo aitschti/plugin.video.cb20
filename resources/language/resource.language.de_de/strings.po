@@ -20,8 +20,8 @@ msgid "Favourites"
 msgstr "Favoriten"
 
 msgctxt "#30011"
-msgid "Backup/Restore path (file manager sources)"
-msgstr "Pfad für Sicherung/Wiederherstellung (Dateimanager-Quellen)"
+msgid "Backup folder"
+msgstr "Sicherungsordner"
 
 msgctxt "#30012"
 msgid "Backup favourites"
@@ -31,41 +31,73 @@ msgctxt "#30013"
 msgid "Restore favourites"
 msgstr "Favoriten wiederherstellen"
 
+msgctxt "#30014"
+msgid "Folder for the favourites backup file. Choose a writable source from the file manager."
+msgstr "Ordner für die Sicherungsdatei der Favoriten. Eine beschreibbare Quelle aus dem Dateimanager wählen."
+
+msgctxt "#30015"
+msgid "Saves the favourites to the backup folder. An existing backup is overwritten."
+msgstr "Speichert die Favoriten im Sicherungsordner. Eine vorhandene Sicherung wird überschrieben."
+
+msgctxt "#30016"
+msgid "Replaces the current favourites with the backup from the backup folder."
+msgstr "Ersetzt die aktuellen Favoriten durch die Sicherung aus dem Sicherungsordner."
+
 msgctxt "#30020"
 msgid "Thumbnails"
 msgstr "Vorschaubilder"
 
 msgctxt "#30021"
-msgid "Delete thumbnails every time you open a list"
-msgstr "Vorschaubilder bei jedem Öffnen einer Liste löschen"
+msgid "Always fresh thumbnails"
+msgstr "Vorschaubilder immer neu laden"
+
+msgctxt "#30022"
+msgid "Deletes cached preview images every time a list is opened. Shows current pictures, but sends more requests to the website."
+msgstr "Löscht zwischengespeicherte Vorschaubilder bei jedem Öffnen einer Liste. Zeigt aktuelle Bilder, erzeugt aber mehr Anfragen an die Website."
 
 msgctxt "#30030"
 msgid "Scraper"
 msgstr "Abruf"
 
 msgctxt "#30031"
-msgid "Request Timeout - Time to wait for the response of a request"
-msgstr "Zeitlimit - so lange wird auf die Antwort einer Anfrage gewartet"
+msgid "Timeout"
+msgstr "Zeitlimit"
+
+msgctxt "#30032"
+msgid "How long to wait for a response from the website before giving up (seconds)."
+msgstr "Wie lange auf eine Antwort der Website gewartet wird, bevor abgebrochen wird (Sekunden)."
 
 msgctxt "#30040"
 msgid "Cams"
 msgstr "Cams"
 
 msgctxt "#30041"
-msgid "Max number of cams per page"
-msgstr "Maximale Anzahl Cams pro Seite"
+msgid "Cams per page"
+msgstr "Cams pro Seite"
+
+msgctxt "#30042"
+msgid "Number of cams per page in the cam lists. More cams take longer to load."
+msgstr "Anzahl der Cams pro Seite in den Cam-Listen. Mehr Cams brauchen länger zum Laden."
 
 msgctxt "#30050"
 msgid "Tags"
 msgstr "Tags"
 
 msgctxt "#30051"
-msgid "Filter tag list by name, room or viewer count"
-msgstr "Tag-Liste sortieren nach Name, Anzahl Räume oder Zuschauer"
+msgid "Sort tags by"
+msgstr "Tags sortieren nach"
 
 msgctxt "#30052"
-msgid "Max number of tags per page"
-msgstr "Maximale Anzahl Tags pro Seite"
+msgid "Tags per page"
+msgstr "Tags pro Seite"
+
+msgctxt "#30053"
+msgid "Order of the tag list: alphabetically by name, or by number of rooms or viewers (highest first)."
+msgstr "Reihenfolge der Tag-Liste: alphabetisch nach Name oder nach Anzahl der Räume bzw. Zuschauer (höchste zuerst)."
+
+msgctxt "#30054"
+msgid "Number of tags per page in the tag lists."
+msgstr "Anzahl der Tags pro Seite in den Tag-Listen."
 
 msgctxt "#30060"
 msgid "Language"
