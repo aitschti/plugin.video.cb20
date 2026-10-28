@@ -33,6 +33,10 @@ Q_DEL_THUMBNAILS = "DELETE FROM texture WHERE url LIKE '%thumb.live.mmcdn.com%'"
 PLUGIN_ID = int(sys.argv[1])
 ADDON = xbmcaddon.Addon(id=ADDON_NAME)
 
+def L(string_id):
+    """Localized string from resources/language/*/strings.po"""
+    return ADDON.getLocalizedString(string_id)
+
 # Thumbnail URL constants
 THUMB_WIDE    = "https://thumb.live.mmcdn.com/riw/{0}.jpg"
 THUMB_SQUARE  = "https://thumb.live.mmcdn.com/ri/{0}.jpg"
@@ -61,10 +65,10 @@ USER_STATES = {
     'offline' : 'off'
 }
 USER_STATES_NICE = {
-    'public' : 'Public',
-    'private' : 'Private Session',
-    'hidden' : 'Hidden',
-    'offline' : 'Offline'
+    'public' : L(30573),
+    'private' : L(30574),
+    'hidden' : L(30575),
+    'offline' : L(30576)
 }
     
 DEL_THUMBS_ON_STARTUP = ADDON.getSettingBool('del_thumbs_on_startup')
@@ -78,35 +82,25 @@ CAM_LIST_LIMITS = [10, 25, 50, 75, 100]
 CAM_LIST_LIMIT = TAG_LIST_LIMITS[ADDON.getSettingInt('cam_list_limit')]
 
 # Tuples for menu and categories on site
-SITE_MENU = (('Categories - All', "catlist", "Show cams by categories featured, female, male, couple, trans."), 
-             ('Categories - Female', "catlist&genders=f", "Show female cams only."), 
-             ('Categories - Male', "catlist&genders=m", "Show male cams only."), 
-             ('Categories - Couple', "catlist&genders=c", "Show couple cams only."), 
-             ('Categories - Trans', "catlist&genders=t", "Show trans cams only."), 
-             ("Tags", "tagsmenu", "Show cams by tags for above categories. "),
-             ("Favourites", "favourites", "Favourites list. Offline cams will have default picture."), 
-             ("Search", "search", "Search for an exact username.\nShows on- AND offline cams."),
-             ("Fuzzy search", "fuzzy", "List cams containing term in username.\nONLINE CAMS ONLY!"),
-             ("Tools", "tools", "Some tools for cleanup and favourites.")
+SITE_MENU = ((L(30500), "catlist", L(30510)),
+             (L(30501), "catlist&genders=f", L(30511)),
+             (L(30502), "catlist&genders=m", L(30512)),
+             (L(30503), "catlist&genders=c", L(30513)),
+             (L(30504), "catlist&genders=t", L(30514)),
+             (L(30050), "tagsmenu", L(30515)),
+             (L(30010), "favourites", L(30516)),
+             (L(30505), "search", L(30517)),
+             (L(30506), "fuzzy", L(30518)),
+             (L(30507), "tools", L(30519))
              )
-SITE_TAGS = (('Tags - Featured', 'taglist', ""), 
-             ('Tags - Female', 'taglist&genders=f', ""),
-             ('Tags - Male', 'taglist&genders=m', ""), 
-             ('Tags - Couple', 'taglist&genders=c', ""), 
-             ('Tags - Transsexual', 'taglist&genders=t', ""),)
-SITE_TOOLS = (("Backup Favourites", "tool=fav-backup", "Backup favourites (Set backup location in settings first). \nExisting favourites file will be overwritten without warning."),
-              ("Restore Favourites", "tool=fav-restore", "Restore your favourites from backup location."),
-              ("Delete Thumbnails", "tool=thumbnails-delete", "Delete cached chaturbate related thumbnail files and database entries."))
-
-# Strings
-STRINGS = {
-    'na' : 'User is not available',
-    'last_status' : 'Last status: ',
-    'last_broadcast' : 'Last broadcast: ',
-    'status' : 'Status: ',
-    'unknown_status' : 'Unkown status: ',
-    'not_live' : 'User is not live at the moment'
-}
+SITE_TAGS = ((L(30520), 'taglist', ""),
+             (L(30521), 'taglist&genders=f', ""),
+             (L(30522), 'taglist&genders=m', ""),
+             (L(30523), 'taglist&genders=c', ""),
+             (L(30524), 'taglist&genders=t', ""),)
+SITE_TOOLS = ((L(30530), "tool=fav-backup", L(30533)),
+              (L(30531), "tool=fav-restore", L(30534)),
+              (L(30532), "tool=thumbnails-delete", L(30535)))
 
 # LL-HLS manifest handling
 #
@@ -265,19 +259,19 @@ def tool_fav_backup():
     destination = path + DB_FAVOURITES_FILE
     
     if path == "":
-        xbmcgui.Dialog().ok("Backup Favourites", "Backup path is empty. Please set a valid path in settings menu under \"Favourites\" first.")  
+        xbmcgui.Dialog().ok(L(30530), L(30620))
         xbmcaddon.Addon(id=ADDON_NAME).openSettings()
     else:
         # Ask for confirmation before backup
-        if xbmcgui.Dialog().yesno("Backup Favourites", "Do you really want to backup your favourites database?\nThis will overwrite any existing backup file.",
-                                  yeslabel="Yes, backup", nolabel="Cancel"):
+        if xbmcgui.Dialog().yesno(L(30530), L(30621),
+                                  yeslabel=L(30622), nolabel=L(30623)):
             if xbmcvfs.exists(source):
                 if xbmcvfs.copy(source, destination):
-                    xbmcgui.Dialog().ok("Backup Favourites", "Backup of favourites to backup path succesful.")
+                    xbmcgui.Dialog().ok(L(30530), L(30624))
                 else:
-                    xbmcgui.Dialog().ok("Backup Favourites", "Something went wrong.")
+                    xbmcgui.Dialog().ok(L(30530), L(30625))
             else:
-                xbmcgui.Dialog().ok("Backup Favourites", "Favourites file is empty. Nothing to backup.")
+                xbmcgui.Dialog().ok(L(30530), L(30626))
 
 def tool_fav_restore():
     path = ADDON.getSetting('fav_path_backup')
@@ -285,19 +279,19 @@ def tool_fav_restore():
     destination = DB_FAVOURITES
     
     if path == "":
-        xbmcgui.Dialog().ok("Restore Favourites", "Restore path is empty. Please set a valid path in settings menu under \"Favourites\" first.")  
+        xbmcgui.Dialog().ok(L(30531), L(30627))
         xbmcaddon.Addon(id=ADDON_NAME).openSettings()
     else:
         if xbmcvfs.exists(source):
             # Ask for confirmation before restore
-            if xbmcgui.Dialog().yesno("Restore Favourites", "Do you really want to restore your favourites database?\nThis will overwrite your current favourites!", 
-                                      yeslabel="Yes, restore", nolabel="Cancel"):
+            if xbmcgui.Dialog().yesno(L(30531), L(30628),
+                                      yeslabel=L(30629), nolabel=L(30623)):
                 if xbmcvfs.copy(source, destination):
-                    xbmcgui.Dialog().ok("Restore Favourites", "Restore of favourites succesful.")
+                    xbmcgui.Dialog().ok(L(30531), L(30630))
                 else:
-                    xbmcgui.Dialog().ok("Restore Favourites", "Something went wrong.")
+                    xbmcgui.Dialog().ok(L(30531), L(30625))
         else:
-            xbmcgui.Dialog().ok("Restore Favourites", "No valid file found in restore location. Make a backup first or check location.")
+            xbmcgui.Dialog().ok(L(30531), L(30631))
 
 def connect_favourites_db():
     "Connect to favourites database and create one, if it does not exist."
@@ -336,8 +330,8 @@ def get_favourites():
 
         # Context menu
         commands = []
-        commands.append((ADDON_SHORTNAME + ' - Remove favourite','RunScript(' + ADDON_NAME + ', ' + str(sys.argv[1]) + ', remove_favourite, ' + item + ')'))
-        commands.append(('[COLOR orange]' + ADDON_SHORTNAME + ' - Refresh thumbnails [/COLOR]','RunScript(' + ADDON_NAME + ', ' + str(sys.argv[1]) + ', ctx_thumbnails_delete)'))
+        commands.append((ADDON_SHORTNAME + ' - ' + L(30585),'RunScript(' + ADDON_NAME + ', ' + str(sys.argv[1]) + ', remove_favourite, ' + item + ')'))
+        commands.append(('[COLOR orange]' + ADDON_SHORTNAME + ' - ' + L(30586) + ' [/COLOR]','RunScript(' + ADDON_NAME + ', ' + str(sys.argv[1]) + ', ctx_thumbnails_delete)'))
         
         li.addContextMenuItems(commands, True)
         li.setProperty('IsPlayable', 'true')
@@ -355,19 +349,19 @@ def get_catlist():
     genders = args.get('genders', [''])[0]
     
     # Menu items
-    itemlist = (("All", "roomlist&genders="+genders, ""),
-                   ("New cams", "roomlist&genders="+genders+"&new_cams=true", ""),
-                   ("Teen cams (18+)", "roomlist&genders="+genders+"&from_age=18&to_age=20", ""),
-                   ("18-21 cams", "roomlist&genders="+genders+"&from_age=18&to_age=22", ""),
-                   ("20-30 cams", "roomlist&genders="+genders+"&from_age=20&to_age=31", ""),
-                   ("30-50 cams", "roomlist&genders="+genders+"&from_age=30&to_age=51", ""),
-                   ("Mature cams (50+)", "roomlist&genders="+genders+"&from_age=50&to_age=200", ""),
-                   ("North american cams", "roomlist&genders="+genders+"&regions=NA", ""),
-                   ("South american cams", "roomlist&genders="+genders+"&regions=SA", ""),
-                   ("Euro russian cams", "roomlist&genders="+genders+"&regions=ER", ""),
-                   ("Asian cams", "roomlist&genders="+genders+"&regions=AS", ""),
-                   ("Other region cams", "roomlist&genders="+genders+"&regions=O", ""),
-                   ("Gaming cams", "roomlist&genders="+genders+"&gaming_cams=true", ""))
+    itemlist = ((L(30540), "roomlist&genders="+genders, ""),
+                   (L(30541), "roomlist&genders="+genders+"&new_cams=true", ""),
+                   (L(30542), "roomlist&genders="+genders+"&from_age=18&to_age=20", ""),
+                   (L(30543).format(18, 21), "roomlist&genders="+genders+"&from_age=18&to_age=22", ""),
+                   (L(30543).format(20, 30), "roomlist&genders="+genders+"&from_age=20&to_age=31", ""),
+                   (L(30543).format(30, 50), "roomlist&genders="+genders+"&from_age=30&to_age=51", ""),
+                   (L(30544), "roomlist&genders="+genders+"&from_age=50&to_age=200", ""),
+                   (L(30545), "roomlist&genders="+genders+"&regions=NA", ""),
+                   (L(30546), "roomlist&genders="+genders+"&regions=SA", ""),
+                   (L(30547), "roomlist&genders="+genders+"&regions=ER", ""),
+                   (L(30548), "roomlist&genders="+genders+"&regions=AS", ""),
+                   (L(30549), "roomlist&genders="+genders+"&regions=O", ""),
+                   (L(30550), "roomlist&genders="+genders+"&gaming_cams=true", ""))
     
     # Build menu items
     items = []
@@ -443,28 +437,28 @@ def get_roomlist():
                 li.setArt({'icon': room.get('img'), 'thumb': room.get('img'), 'poster': room.get('img')})
                 vit.setSortTitle(str(id).zfill(2) + " - " + room.get('username'))
                 id = id + 1
-                vit.setPlot("Age: " + str(room.get('display_age', "-"))
-                            + "\nLabel: " + room.get('label', "-")
-                            + "\nViewers: " + str(room.get('num_users', 0)) 
-                            + "\nOnline: " + room.get('online_since')
-                            + "\nFollowers: " + str(room.get('num_followers', 0)) 
-                            + "\nLocation: " + room.get('location', "-")
+                vit.setPlot(L(30555).format(room.get('display_age', "-"))
+                            + "\n" + L(30556).format(room.get('label', "-"))
+                            + "\n" + L(30557).format(room.get('num_users', 0))
+                            + "\n" + L(30558).format(room.get('online_since'))
+                            + "\n" + L(30559).format(room.get('num_followers', 0))
+                            + "\n" + L(30560).format(room.get('location', "-"))
                             + "\n\n" + room.get('subject', "-")
                             )
                 vit.setPlaycount(int(s))
                 
                 # Context menu
                 commands = []
-                commands.append(('[COLOR orange]' + ADDON_SHORTNAME + ' - Add as favourite [/COLOR]','RunScript(' + ADDON_NAME + ', ' + str(sys.argv[1]) + ', add_favourite, ' + room.get('username') + ')'))
-                commands.append(('[COLOR orange]' + ADDON_SHORTNAME + ' - Refresh thumbnails [/COLOR]','RunScript(' + ADDON_NAME + ', ' + str(sys.argv[1]) + ', ctx_thumbnails_delete)'))
+                commands.append(('[COLOR orange]' + ADDON_SHORTNAME + ' - ' + L(30587) + ' [/COLOR]','RunScript(' + ADDON_NAME + ', ' + str(sys.argv[1]) + ', add_favourite, ' + room.get('username') + ')'))
+                commands.append(('[COLOR orange]' + ADDON_SHORTNAME + ' - ' + L(30586) + ' [/COLOR]','RunScript(' + ADDON_NAME + ', ' + str(sys.argv[1]) + ', ctx_thumbnails_delete)'))
                 li.addContextMenuItems(commands, True)
                 li.setProperty('IsPlayable', 'true')
                 items.append((url, li, False))
         except:
             if keywords:
-                xbmcgui.Dialog().ok(ADDON_SHORTNAME + " Fuzzy Search", "No cams found matching keywords.")
+                xbmcgui.Dialog().ok(ADDON_SHORTNAME + " " + L(30506), L(30602))
             else:
-                xbmcgui.Dialog().ok(ADDON_SHORTNAME + " Error", "Error extracting roomlist from JSON.")
+                xbmcgui.Dialog().ok(ADDON_SHORTNAME + " " + L(30600), L(30603))
             xbmc.log(ADDON_SHORTNAME + ": " + "Error extracting roomlist from JSON.", level=xbmc.LOGERROR)
             return False
         
@@ -479,7 +473,7 @@ def get_roomlist():
         
         if page < total_pages:
             next_url = build_roomlist_url(page=page + 1, genders=genders, new_cams=new_cams, hashtags=hashtags, keywords=keywords, gaming_cams=gaming_cams, regions=regions, from_age=from_age, to_age=to_age)
-            li = xbmcgui.ListItem(f"Page {page + 1} of {total_pages}")
+            li = xbmcgui.ListItem(L(30595).format(page + 1, total_pages))
             vit = li.getVideoInfoTag()
             
             li.setArt({'icon': 'DefaultFolder.png', 'thumb': 'DefaultFolder.png', 'poster': 'DefaultFolder.png'})
@@ -488,14 +482,14 @@ def get_roomlist():
             
             # Context menu
             commands = []
-            commands.append(('Back to first page',"Container.Update(%s?%s, replace)" % ( sys.argv[0],  "roomlist&genders="+genders)))
-            commands.append(('Back to main menu',"Container.Update(%s, replace)" % ( sys.argv[0])))
+            commands.append((L(30589),"Container.Update(%s?%s, replace)" % ( sys.argv[0],  "roomlist&genders="+genders)))
+            commands.append((L(30590),"Container.Update(%s, replace)" % ( sys.argv[0])))
             li.addContextMenuItems(commands, True)
             
             items.append((sys.argv[0] + '?'+next_url, li, True))
         
     else:
-        xbmcgui.Dialog().ok(ADDON_SHORTNAME + " Error", "Error listing available cams. Could not fetch JSON from API.")
+        xbmcgui.Dialog().ok(ADDON_SHORTNAME + " " + L(30600), L(30604))
         xbmc.log(ADDON_SHORTNAME + ": " + "Could not fetch JSON data from URL: " + url, level=xbmc.LOGERROR)
         return False
     
@@ -506,7 +500,7 @@ def put_virtual_directoy_listing(items):
     """Put items to virtual directory listing and set sortings"""
     xbmcplugin.setContent(PLUGIN_ID, 'videos')
     xbmcplugin.addSortMethod(PLUGIN_ID, xbmcplugin.SORT_METHOD_VIDEO_SORT_TITLE)
-    xbmcplugin.addSortMethod(PLUGIN_ID, xbmcplugin.SORT_METHOD_PLAYCOUNT, "Viewers")
+    xbmcplugin.addSortMethod(PLUGIN_ID, xbmcplugin.SORT_METHOD_PLAYCOUNT, L(30112))
     xbmcplugin.addSortMethod(PLUGIN_ID, xbmcplugin.SORT_METHOD_LABEL)
     xbmcplugin.addDirectoryItems(PLUGIN_ID, items)
     xbmcplugin.endOfDirectory(PLUGIN_ID)
@@ -548,7 +542,7 @@ def get_tag_list():
             if int(page) + 1 < totalPages:
                 # URL for next page button
                 next_url = "taglist&genders=" + genders + "&page=" + str(int(page)+1)
-                li = xbmcgui.ListItem("Next page (%s of %s)" % (str(int(page)+1),str(totalPages)))
+                li = xbmcgui.ListItem(L(30596).format(int(page) + 1, totalPages))
                 vit = li.getVideoInfoTag()
                 li.setArt({'icon': 'DefaultFolder.png', 'thumb': 'DefaultFolder.png', 'poster': 'DefaultFolder.png'})
                 vit.setSortTitle(str(id).zfill(2) + " - Next Page")
@@ -556,8 +550,8 @@ def get_tag_list():
                 
                 # Context menu
                 commands = []
-                commands.append(('Back to first page',"Container.Update(%s?%s, replace)" % ( sys.argv[0],  "taglist&genders=" + genders)))
-                commands.append(('Back to main menu',"Container.Update(%s, replace)" % ( sys.argv[0])))
+                commands.append((L(30589),"Container.Update(%s?%s, replace)" % ( sys.argv[0],  "taglist&genders=" + genders)))
+                commands.append((L(30590),"Container.Update(%s, replace)" % ( sys.argv[0])))
                 li.addContextMenuItems(commands, True)
                 
                 items.append((sys.argv[0] + '?'+next_url, li, True))
@@ -578,41 +572,41 @@ def get_bio_context_from_json(b):
     s = ""
     # follower_count (int) (Followers: )
     if "follower_count" in b:
-        s += "Followers: " + str(b['follower_count'])
+        s += L(30559).format(b['follower_count'])
     # display_age (Age: )
     if "display_age" in b and not b['display_age'] == None:
         if "display_birthday" in b:
-            s += " | Age: " + str(b['display_age']) + " (" + b['display_birthday'] + ")"
+            s += " | " + L(30561).format(b['display_age'], b['display_birthday'])
         else:
-            s += " | Age: " + str(b['display_age'])
-    # sex (I am: )
+            s += " | " + L(30555).format(b['display_age'])
+# sex (I am: )
     if "sex" in b and not b['sex'] == "":
-        s += " | I am: " + b['sex']
-        #s += " | I am: " + b.get('sex', 'na')
+        s += " | " + L(30562).format(b['sex'])
+#s += " | I am: " + b.get('sex', 'na')
     # real_name (Name: )
     if "real_name" in b and not b['real_name'] == "":
-        s += " | Real name: " + b['real_name']
+        s += " | " + L(30563).format(b['real_name'])
     # location (Location: )
     if "location" in b and not b['location'] == "":
-        s += " | Location: " + b['location']
+        s += " | " + L(30560).format(b['location'])
     # body_decorations (Body Decorations:)
     if "body_decorations" in b and not b['body_decorations'] == "":
-        s += " | Body decorations: " + b['body_decorations']
+        s += " | " + L(30564).format(b['body_decorations'])
     # smoke_drink (Smoke / Drink:)
     if "smoke_drink" in b and not b['smoke_drink'] == "":
-        s += " | Smoke/drink: " + b['smoke_drink']
+        s += " | " + L(30565).format(b['smoke_drink'])
     # body_type (Body Type:)
     if "body_type" in b and not b['body_type'] == "":
-        s += " | Body type: " + b['body_type']
+        s += " | " + L(30566).format(b['body_type'])
     # languages (Language(s):) simple stringgenre
     if "languages" in b and not b['languages'] == "":
-        s += " | Languages: " + b['languages']
+        s += " | " + L(30567).format(b['languages'])
     # time_since_last_broadcast (Last Broadcast:)
     if "time_since_last_broadcast" in b:
-        s += " | Last broadcast: " + b['time_since_last_broadcast']
+        s += " | " + L(30568).format(b['time_since_last_broadcast'])
     # fan_club_cost ()
     if "fan_club_cost" in b and not b['fan_club_cost'] == 0:
-        s += " | Fan club price: " + str(b['fan_club_cost'])
+        s += " | " + L(30569).format(b['fan_club_cost'])
         
     return s
 
@@ -624,22 +618,22 @@ def play_actor(actor, genre=[""]):
     hls_source, room_status = get_hls_url(actor)
 
     if room_status == 'not_found':
-        xbmcgui.Dialog().ok("User issue (404 error)", "Username does not exist anymore. If this message persists, this user is safe to delete.")
+        xbmcgui.Dialog().ok(L(30605), L(30606))
         return
 
     if room_status is None:
-        xbmcgui.Dialog().ok("Connection error", "Could not reach Chaturbate servers. Please try again.")
+        xbmcgui.Dialog().ok(L(30607), L(30608))
         return
 
     if room_status != 'public':
         b = fetch_json_from_url(API_ENDPOINT_BIO.format(actor), REQUEST_TIMEOUT) or {}
-        last_broadcast = b.get('time_since_last_broadcast', 'unknown')
+        last_broadcast = b.get('time_since_last_broadcast', L(30580))
         status_nice = USER_STATES_NICE.get(room_status, room_status)
-        xbmcgui.Dialog().ok(STRINGS['na'], STRINGS['status'] + status_nice + "\n" + STRINGS['last_broadcast'] + last_broadcast) # type: ignore
+        xbmcgui.Dialog().ok(L(30570), L(30571).format(status_nice) + "\n" + L(30568).format(last_broadcast))
         return
 
     if not hls_source:
-        xbmcgui.Dialog().ok(STRINGS['na'], STRINGS['not_live'])
+        xbmcgui.Dialog().ok(L(30570), L(30572))
         return
 
     # Fetch bio metadata
@@ -776,19 +770,19 @@ def fetch_json_from_url(url, timeout):
 def search_actor():
     """Search for actor/username and list item if username exists"""
 
-    s = xbmcgui.Dialog().input("Search username (lowercase)")
+    s = xbmcgui.Dialog().input(L(30610))
     if s == '':
         xbmcplugin.endOfDirectory(int(sys.argv[1]), succeeded=False)
     else:
         _, room_status = get_hls_url(s)
 
         if room_status == 'not_found':
-            xbmcgui.Dialog().ok(ADDON_SHORTNAME, "Username does not exist. Please try again.")
+            xbmcgui.Dialog().ok(ADDON_SHORTNAME, L(30609))
             xbmcplugin.endOfDirectory(int(sys.argv[1]), succeeded=False)
             return
 
         if room_status is None:
-            xbmcgui.Dialog().ok(ADDON_SHORTNAME, "Could not reach Chaturbate servers. Please try again.")
+            xbmcgui.Dialog().ok(ADDON_SHORTNAME, L(30608))
             xbmcplugin.endOfDirectory(int(sys.argv[1]), succeeded=False)
             return
 
@@ -796,11 +790,11 @@ def search_actor():
 
         li = xbmcgui.ListItem(s)
         commands = []
-        commands.append((ADDON_SHORTNAME + ' - Add user to favourites', 'RunScript(' + ADDON_NAME + ', ' + str(sys.argv[1]) + ', add_favourite, ' + s + ')'))
+        commands.append((ADDON_SHORTNAME + ' - ' + L(30588),'RunScript(' + ADDON_NAME + ', ' + str(sys.argv[1]) + ', add_favourite, ' + s + ')'))
         li.addContextMenuItems(commands, True)
         tag = li.getVideoInfoTag()
 
-        status_suffix = {'private': ' | private', 'hidden': ' | hidden', 'offline': ' | offline'}
+        status_suffix = {'private': ' | ' + L(30577), 'hidden': ' | ' + L(30578), 'offline': ' | ' + L(30579)}
         li.setLabel(s + status_suffix.get(room_status, ''))
 
         plot = s + "\n\n" + get_bio_context_from_json(b)
@@ -816,7 +810,7 @@ def search_actor():
 def search_actor2():
     """Fuzzy Search for actor/username and list item if username is online"""
     
-    s = xbmcgui.Dialog().input("Fuzzy search username (lowercase)")
+    s = xbmcgui.Dialog().input(L(30611))
     if s == '':
         xbmcplugin.endOfDirectory(int(sys.argv[1]), succeeded=False)
         return
@@ -828,7 +822,7 @@ def search_actor2():
 def tool_thumbnails_delete():
     rc = tool_thumbnails_delete2()
     # Summary dialog
-    xbmcgui.Dialog().ok("Delete Thumbnails", "Deleted %s thumbnail files and database entries" % (str(rc)))
+    xbmcgui.Dialog().ok(L(30532), L(30612).format(rc))
 
 def tool_thumbnails_delete2():   
     # Connect to textures db

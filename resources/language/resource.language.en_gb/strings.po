@@ -15,10 +15,6 @@ msgstr ""
 "Language: en_GB\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgctxt "#30000"
-msgid "Enable Debugging [Log errors]"
-msgstr ""
-
 msgctxt "#30010"
 msgid "Favourites"
 msgstr ""
@@ -101,4 +97,404 @@ msgstr ""
 
 msgctxt "#30112"
 msgid "Viewers"
+msgstr ""
+
+msgctxt "#30500"
+msgid "Categories - All"
+msgstr ""
+
+msgctxt "#30501"
+msgid "Categories - Female"
+msgstr ""
+
+msgctxt "#30502"
+msgid "Categories - Male"
+msgstr ""
+
+msgctxt "#30503"
+msgid "Categories - Couple"
+msgstr ""
+
+msgctxt "#30504"
+msgid "Categories - Trans"
+msgstr ""
+
+msgctxt "#30505"
+msgid "Search"
+msgstr ""
+
+msgctxt "#30506"
+msgid "Fuzzy search"
+msgstr ""
+
+msgctxt "#30507"
+msgid "Tools"
+msgstr ""
+
+msgctxt "#30510"
+msgid "Show cams by categories featured, female, male, couple, trans."
+msgstr ""
+
+msgctxt "#30511"
+msgid "Show female cams only."
+msgstr ""
+
+msgctxt "#30512"
+msgid "Show male cams only."
+msgstr ""
+
+msgctxt "#30513"
+msgid "Show couple cams only."
+msgstr ""
+
+msgctxt "#30514"
+msgid "Show trans cams only."
+msgstr ""
+
+msgctxt "#30515"
+msgid "Show cams by tags for above categories. "
+msgstr ""
+
+msgctxt "#30516"
+msgid "Favourites list. Offline cams will have default picture."
+msgstr ""
+
+msgctxt "#30517"
+msgid "Search for an exact username.\nShows on- AND offline cams."
+msgstr ""
+
+msgctxt "#30518"
+msgid "List cams containing term in username.\nONLINE CAMS ONLY!"
+msgstr ""
+
+msgctxt "#30519"
+msgid "Some tools for cleanup and favourites."
+msgstr ""
+
+msgctxt "#30520"
+msgid "Tags - Featured"
+msgstr ""
+
+msgctxt "#30521"
+msgid "Tags - Female"
+msgstr ""
+
+msgctxt "#30522"
+msgid "Tags - Male"
+msgstr ""
+
+msgctxt "#30523"
+msgid "Tags - Couple"
+msgstr ""
+
+msgctxt "#30524"
+msgid "Tags - Transsexual"
+msgstr ""
+
+msgctxt "#30530"
+msgid "Backup Favourites"
+msgstr ""
+
+msgctxt "#30531"
+msgid "Restore Favourites"
+msgstr ""
+
+msgctxt "#30532"
+msgid "Delete Thumbnails"
+msgstr ""
+
+msgctxt "#30533"
+msgid "Backup favourites (Set backup location in settings first). \nExisting favourites file will be overwritten without warning."
+msgstr ""
+
+msgctxt "#30534"
+msgid "Restore your favourites from backup location."
+msgstr ""
+
+msgctxt "#30535"
+msgid "Delete cached chaturbate related thumbnail files and database entries."
+msgstr ""
+
+msgctxt "#30540"
+msgid "All"
+msgstr ""
+
+msgctxt "#30541"
+msgid "New cams"
+msgstr ""
+
+msgctxt "#30542"
+msgid "Teen cams (18+)"
+msgstr ""
+
+msgctxt "#30543"
+msgid "{0}-{1} cams"
+msgstr ""
+
+msgctxt "#30544"
+msgid "Mature cams (50+)"
+msgstr ""
+
+msgctxt "#30545"
+msgid "North american cams"
+msgstr ""
+
+msgctxt "#30546"
+msgid "South american cams"
+msgstr ""
+
+msgctxt "#30547"
+msgid "Euro russian cams"
+msgstr ""
+
+msgctxt "#30548"
+msgid "Asian cams"
+msgstr ""
+
+msgctxt "#30549"
+msgid "Other region cams"
+msgstr ""
+
+msgctxt "#30550"
+msgid "Gaming cams"
+msgstr ""
+
+msgctxt "#30555"
+msgid "Age: {0}"
+msgstr ""
+
+msgctxt "#30556"
+msgid "Label: {0}"
+msgstr ""
+
+msgctxt "#30557"
+msgid "Viewers: {0}"
+msgstr ""
+
+msgctxt "#30558"
+msgid "Online: {0}"
+msgstr ""
+
+msgctxt "#30559"
+msgid "Followers: {0}"
+msgstr ""
+
+msgctxt "#30560"
+msgid "Location: {0}"
+msgstr ""
+
+msgctxt "#30561"
+msgid "Age: {0} ({1})"
+msgstr ""
+
+msgctxt "#30562"
+msgid "I am: {0}"
+msgstr ""
+
+msgctxt "#30563"
+msgid "Real name: {0}"
+msgstr ""
+
+msgctxt "#30564"
+msgid "Body decorations: {0}"
+msgstr ""
+
+msgctxt "#30565"
+msgid "Smoke/drink: {0}"
+msgstr ""
+
+msgctxt "#30566"
+msgid "Body type: {0}"
+msgstr ""
+
+msgctxt "#30567"
+msgid "Languages: {0}"
+msgstr ""
+
+msgctxt "#30568"
+msgid "Last broadcast: {0}"
+msgstr ""
+
+msgctxt "#30569"
+msgid "Fan club price: {0}"
+msgstr ""
+
+msgctxt "#30570"
+msgid "User is not available"
+msgstr ""
+
+msgctxt "#30571"
+msgid "Status: {0}"
+msgstr ""
+
+msgctxt "#30572"
+msgid "User is not live at the moment"
+msgstr ""
+
+msgctxt "#30573"
+msgid "Public"
+msgstr ""
+
+msgctxt "#30574"
+msgid "Private Session"
+msgstr ""
+
+msgctxt "#30575"
+msgid "Hidden"
+msgstr ""
+
+msgctxt "#30576"
+msgid "Offline"
+msgstr ""
+
+msgctxt "#30577"
+msgid "private"
+msgstr ""
+
+msgctxt "#30578"
+msgid "hidden"
+msgstr ""
+
+msgctxt "#30579"
+msgid "offline"
+msgstr ""
+
+msgctxt "#30580"
+msgid "unknown"
+msgstr ""
+
+msgctxt "#30585"
+msgid "Remove favourite"
+msgstr ""
+
+msgctxt "#30586"
+msgid "Refresh thumbnails"
+msgstr ""
+
+msgctxt "#30587"
+msgid "Add as favourite"
+msgstr ""
+
+msgctxt "#30588"
+msgid "Add user to favourites"
+msgstr ""
+
+msgctxt "#30589"
+msgid "Back to first page"
+msgstr ""
+
+msgctxt "#30590"
+msgid "Back to main menu"
+msgstr ""
+
+msgctxt "#30595"
+msgid "Page {0} of {1}"
+msgstr ""
+
+msgctxt "#30596"
+msgid "Next page ({0} of {1})"
+msgstr ""
+
+msgctxt "#30600"
+msgid "Error"
+msgstr ""
+
+msgctxt "#30602"
+msgid "No cams found matching keywords."
+msgstr ""
+
+msgctxt "#30603"
+msgid "Error extracting roomlist from JSON."
+msgstr ""
+
+msgctxt "#30604"
+msgid "Error listing available cams. Could not fetch JSON from API."
+msgstr ""
+
+msgctxt "#30605"
+msgid "User issue (404 error)"
+msgstr ""
+
+msgctxt "#30606"
+msgid "Username does not exist anymore. If this message persists, this user is safe to delete."
+msgstr ""
+
+msgctxt "#30607"
+msgid "Connection error"
+msgstr ""
+
+msgctxt "#30608"
+msgid "Could not reach Chaturbate servers. Please try again."
+msgstr ""
+
+msgctxt "#30609"
+msgid "Username does not exist. Please try again."
+msgstr ""
+
+msgctxt "#30610"
+msgid "Search username (lowercase)"
+msgstr ""
+
+msgctxt "#30611"
+msgid "Fuzzy search username (lowercase)"
+msgstr ""
+
+msgctxt "#30612"
+msgid "Deleted {0} thumbnail files and database entries"
+msgstr ""
+
+msgctxt "#30620"
+msgid "Backup path is empty. Please set a valid path in settings menu under \"Favourites\" first."
+msgstr ""
+
+msgctxt "#30621"
+msgid "Do you really want to backup your favourites database?\nThis will overwrite any existing backup file."
+msgstr ""
+
+msgctxt "#30622"
+msgid "Yes, backup"
+msgstr ""
+
+msgctxt "#30623"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#30624"
+msgid "Backup of favourites to backup path successful."
+msgstr ""
+
+msgctxt "#30625"
+msgid "Something went wrong."
+msgstr ""
+
+msgctxt "#30626"
+msgid "Favourites file is empty. Nothing to backup."
+msgstr ""
+
+msgctxt "#30627"
+msgid "Restore path is empty. Please set a valid path in settings menu under \"Favourites\" first."
+msgstr ""
+
+msgctxt "#30628"
+msgid "Do you really want to restore your favourites database?\nThis will overwrite your current favourites!"
+msgstr ""
+
+msgctxt "#30629"
+msgid "Yes, restore"
+msgstr ""
+
+msgctxt "#30630"
+msgid "Restore of favourites successful."
+msgstr ""
+
+msgctxt "#30631"
+msgid "No valid file found in restore location. Make a backup first or check location."
+msgstr ""
+
+msgctxt "#30640"
+msgid "Done"
+msgstr ""
+
+msgctxt "#30641"
+msgid "Database and thumbnails cleaned up!"
 msgstr ""

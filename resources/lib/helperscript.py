@@ -17,6 +17,10 @@ PATH_THUMBS = xbmcvfs.translatePath("special://userdata/Thumbnails/")
 Q_THUMBNAILS = "SELECT url,cachedurl FROM texture WHERE url LIKE '%thumb.live.mmcdn.com%'"
 Q_DEL_THUMBNAILS = "DELETE FROM texture WHERE url LIKE '%thumb.live.mmcdn.com%'"
 
+def L(string_id):
+    """Localized string from resources/language/*/strings.po"""
+    return xbmcaddon.Addon(ADDON_NAME).getLocalizedString(string_id)
+
 # xbmc.log(ADDON_NAME + ": " + str(sys.argv), 1)
 
 def clean_database():
@@ -31,7 +35,7 @@ def clean_database():
                 except:
                     pass
             conn.execute("DELETE FROM texture WHERE url LIKE '%%%s%%';" % ".thumb.live.mmcdn.com")
-            xbmcgui.Dialog().notification('Done', 'Database and thumbnails cleaned up!')
+            xbmcgui.Dialog().notification(L(30640), L(30641))
     except:
         pass
 
