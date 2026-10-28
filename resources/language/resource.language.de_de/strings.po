@@ -48,8 +48,8 @@ msgid "Thumbnails"
 msgstr "Vorschaubilder"
 
 msgctxt "#30021"
-msgid "Always fresh thumbnails"
-msgstr "Vorschaubilder immer neu laden"
+msgid "Delete thumbnails every time you open a list"
+msgstr "Vorschaubilder bei jedem Öffnen einer Liste löschen"
 
 msgctxt "#30022"
 msgid "Deletes cached preview images every time a list is opened. Shows current pictures, but sends more requests to the website."
@@ -72,12 +72,8 @@ msgid "Cams"
 msgstr "Cams"
 
 msgctxt "#30041"
-msgid "Cams per page"
-msgstr "Cams pro Seite"
-
-msgctxt "#30042"
-msgid "Number of cams per page in the cam lists. More cams take longer to load."
-msgstr "Anzahl der Cams pro Seite in den Cam-Listen. Mehr Cams brauchen länger zum Laden."
+msgid "Max number of cams per page"
+msgstr "Maximale Anzahl Cams pro Seite"
 
 msgctxt "#30050"
 msgid "Tags"
@@ -88,16 +84,12 @@ msgid "Sort tags by"
 msgstr "Tags sortieren nach"
 
 msgctxt "#30052"
-msgid "Tags per page"
-msgstr "Tags pro Seite"
+msgid "Max number of tags per page"
+msgstr "Maximale Anzahl Tags pro Seite"
 
 msgctxt "#30053"
 msgid "Order of the tag list: alphabetically by name, or by number of rooms or viewers (highest first)."
 msgstr "Reihenfolge der Tag-Liste: alphabetisch nach Name oder nach Anzahl der Räume bzw. Zuschauer (höchste zuerst)."
-
-msgctxt "#30054"
-msgid "Number of tags per page in the tag lists."
-msgstr "Anzahl der Tags pro Seite in den Tag-Listen."
 
 msgctxt "#30060"
 msgid "Language"

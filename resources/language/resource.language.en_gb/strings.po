@@ -48,7 +48,7 @@ msgid "Thumbnails"
 msgstr ""
 
 msgctxt "#30021"
-msgid "Always fresh thumbnails"
+msgid "Delete thumbnails every time you open a list"
 msgstr ""
 
 msgctxt "#30022"
@@ -72,11 +72,7 @@ msgid "Cams"
 msgstr ""
 
 msgctxt "#30041"
-msgid "Cams per page"
-msgstr ""
-
-msgctxt "#30042"
-msgid "Number of cams per page in the cam lists. More cams take longer to load."
+msgid "Max number of cams per page"
 msgstr ""
 
 msgctxt "#30050"
@@ -88,15 +84,11 @@ msgid "Sort tags by"
 msgstr ""
 
 msgctxt "#30052"
-msgid "Tags per page"
+msgid "Max number of tags per page"
 msgstr ""
 
 msgctxt "#30053"
 msgid "Order of the tag list: alphabetically by name, or by number of rooms or viewers (highest first)."
-msgstr ""
-
-msgctxt "#30054"
-msgid "Number of tags per page in the tag lists."
 msgstr ""
 
 msgctxt "#30060"
