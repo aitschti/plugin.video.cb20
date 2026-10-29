@@ -56,7 +56,7 @@ msgstr "Usuwa zapisane w pamięci podręcznej miniatury przy każdym otwarciu li
 
 msgctxt "#30030"
 msgid "Scraper"
-msgstr "Pobieranie"
+msgstr "Pobieranie danych"
 
 msgctxt "#30031"
 msgid "Timeout"
@@ -68,11 +68,11 @@ msgstr "Jak długo czekać na odpowiedź strony przed przerwaniem (sekundy)."
 
 msgctxt "#30040"
 msgid "Cams"
-msgstr "Kamery"
+msgstr "Kamerki"
 
 msgctxt "#30041"
 msgid "Max number of cams per page"
-msgstr "Maksymalna liczba kamer na stronę"
+msgstr "Maksymalna liczba kamerek na stronę"
 
 msgctxt "#30050"
 msgid "Tags"
@@ -176,7 +176,7 @@ msgstr "Szukaj"
 
 msgctxt "#30506"
 msgid "Fuzzy search"
-msgstr "Wyszukiwanie przybliżone"
+msgstr "Wyszukiwanie częściowe"
 
 msgctxt "#30507"
 msgid "Tools"
@@ -184,39 +184,39 @@ msgstr "Narzędzia"
 
 msgctxt "#30510"
 msgid "Show cams by categories featured, female, male, couple, trans."
-msgstr "Pokaż kamery według kategorii: polecane, kobiety, mężczyźni, pary, trans."
+msgstr "Pokaż kamerki według kategorii: polecane, kobiety, mężczyźni, pary, trans."
 
 msgctxt "#30511"
 msgid "Show female cams only."
-msgstr "Pokaż tylko kamery kobiet."
+msgstr "Pokaż tylko kamerki kobiet."
 
 msgctxt "#30512"
 msgid "Show male cams only."
-msgstr "Pokaż tylko kamery mężczyzn."
+msgstr "Pokaż tylko kamerki mężczyzn."
 
 msgctxt "#30513"
 msgid "Show couple cams only."
-msgstr "Pokaż tylko kamery par."
+msgstr "Pokaż tylko kamerki par."
 
 msgctxt "#30514"
 msgid "Show trans cams only."
-msgstr "Pokaż tylko kamery trans."
+msgstr "Pokaż tylko kamerki trans."
 
 msgctxt "#30515"
 msgid "Show cams by tags for above categories. "
-msgstr "Pokaż kamery według tagów dla powyższych kategorii."
+msgstr "Pokaż kamerki według tagów dla powyższych kategorii."
 
 msgctxt "#30516"
 msgid "Favourites list. Offline cams will have default picture."
-msgstr "Lista ulubionych. Kamery offline mają obraz domyślny."
+msgstr "Lista ulubionych. Kamerki offline mają obraz domyślny."
 
 msgctxt "#30517"
 msgid "Search for an exact username.\nShows on- AND offline cams."
-msgstr "Szukaj dokładnej nazwy użytkownika.\nPokazuje kamery online I offline."
+msgstr "Szukaj dokładnej nazwy użytkownika.\nPokazuje kamerki online I offline."
 
 msgctxt "#30518"
 msgid "List cams containing term in username.\nONLINE CAMS ONLY!"
-msgstr "Wyświetl kamery, których nazwa użytkownika zawiera szukany ciąg.\nTYLKO KAMERY ONLINE!"
+msgstr "Wyświetl kamerki, których nazwa użytkownika zawiera szukany ciąg.\nTYLKO KAMERKI ONLINE!"
 
 msgctxt "#30519"
 msgid "Some tools for cleanup and favourites."
@@ -272,11 +272,11 @@ msgstr "Wszystkie"
 
 msgctxt "#30541"
 msgid "New cams"
-msgstr "Nowe kamery"
+msgstr "Nowe kamerki"
 
 msgctxt "#30542"
 msgid "Teen cams (18+)"
-msgstr "Kamery teen (18+)"
+msgstr "Kamerki teen (18+)"
 
 msgctxt "#30543"
 msgid "{0}-{1} cams"
@@ -284,31 +284,31 @@ msgstr "{0}-{1} lat"
 
 msgctxt "#30544"
 msgid "Mature cams (50+)"
-msgstr "Kamery dojrzałe (50+)"
+msgstr "Kamerki dojrzałe (50+)"
 
 msgctxt "#30545"
 msgid "North american cams"
-msgstr "Kamery z Ameryki Północnej"
+msgstr "Kamerki z Ameryki Północnej"
 
 msgctxt "#30546"
 msgid "South american cams"
-msgstr "Kamery z Ameryki Południowej"
+msgstr "Kamerki z Ameryki Południowej"
 
 msgctxt "#30547"
 msgid "Euro russian cams"
-msgstr "Kamery z Europy/Rosji"
+msgstr "Kamerki z Europy/Rosji"
 
 msgctxt "#30548"
 msgid "Asian cams"
-msgstr "Kamery z Azji"
+msgstr "Kamerki z Azji"
 
 msgctxt "#30549"
 msgid "Other region cams"
-msgstr "Kamery z innych regionów"
+msgstr "Kamerki z innych regionów"
 
 msgctxt "#30550"
 msgid "Gaming cams"
-msgstr "Kamery gamingowe"
+msgstr "Kamerki gamingowe"
 
 msgctxt "#30555"
 msgid "Age: {0}"
@@ -348,7 +348,7 @@ msgstr "Prawdziwe imię: {0}"
 
 msgctxt "#30564"
 msgid "Body decorations: {0}"
-msgstr "Ozdoby ciała: {0}"
+msgstr "Tatuaże/piercing: {0}"
 
 msgctxt "#30565"
 msgid "Smoke/drink: {0}"
@@ -452,7 +452,7 @@ msgstr "Błąd"
 
 msgctxt "#30602"
 msgid "No cams found matching keywords."
-msgstr "Nie znaleziono kamer pasujących do słów kluczowych."
+msgstr "Nie znaleziono kamerek pasujących do słów kluczowych."
 
 msgctxt "#30603"
 msgid "Error extracting roomlist from JSON."
@@ -460,7 +460,7 @@ msgstr "Błąd podczas odczytu listy pokoi z JSON."
 
 msgctxt "#30604"
 msgid "Error listing available cams. Could not fetch JSON from API."
-msgstr "Błąd podczas wyświetlania kamer. Nie udało się pobrać JSON z API."
+msgstr "Błąd podczas wyświetlania kamerek. Nie udało się pobrać JSON z API."
 
 msgctxt "#30605"
 msgid "User issue (404 error)"
@@ -488,7 +488,7 @@ msgstr "Szukaj nazwy użytkownika (małe litery)"
 
 msgctxt "#30611"
 msgid "Fuzzy search username (lowercase)"
-msgstr "Przybliżone wyszukiwanie nazwy użytkownika (małe litery)"
+msgstr "Częściowe wyszukiwanie nazwy użytkownika (małe litery)"
 
 msgctxt "#30612"
 msgid "Deleted {0} thumbnail files and database entries"
@@ -496,7 +496,7 @@ msgstr "Usunięto miniatury i wpisy w bazie danych: {0}"
 
 msgctxt "#30620"
 msgid "Backup path is empty. Please set a valid path in settings menu under \"Favourites\" first."
-msgstr "Ścieżka kopii zapasowej jest pusta. Najpierw ustaw prawidłową ścieżkę w ustawieniach w sekcji \"Ulubione\"."
+msgstr "Nie ustawiono folderu kopii zapasowej. Najpierw ustaw prawidłową ścieżkę w ustawieniach w sekcji \"Ulubione\"."
 
 msgctxt "#30621"
 msgid "Do you really want to backup your favourites database?\nThis will overwrite any existing backup file."
@@ -524,7 +524,7 @@ msgstr "Plik ulubionych jest pusty. Nie ma czego zapisać."
 
 msgctxt "#30627"
 msgid "Restore path is empty. Please set a valid path in settings menu under \"Favourites\" first."
-msgstr "Ścieżka przywracania jest pusta. Najpierw ustaw prawidłową ścieżkę w ustawieniach w sekcji \"Ulubione\"."
+msgstr "Nie ustawiono folderu przywracania. Najpierw ustaw prawidłową ścieżkę w ustawieniach w sekcji \"Ulubione\"."
 
 msgctxt "#30628"
 msgid "Do you really want to restore your favourites database?\nThis will overwrite your current favourites!"

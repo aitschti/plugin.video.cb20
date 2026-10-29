@@ -56,7 +56,7 @@ msgstr "Supprime les miniatures en cache à chaque ouverture d'une liste. Affich
 
 msgctxt "#30030"
 msgid "Scraper"
-msgstr "Récupération"
+msgstr "Récupération des données"
 
 msgctxt "#30031"
 msgid "Timeout"
@@ -176,7 +176,7 @@ msgstr "Rechercher"
 
 msgctxt "#30506"
 msgid "Fuzzy search"
-msgstr "Recherche approximative"
+msgstr "Recherche partielle"
 
 msgctxt "#30507"
 msgid "Tools"
@@ -348,7 +348,7 @@ msgstr "Vrai nom : {0}"
 
 msgctxt "#30564"
 msgid "Body decorations: {0}"
-msgstr "Décorations corporelles : {0}"
+msgstr "Tatouages/piercings : {0}"
 
 msgctxt "#30565"
 msgid "Smoke/drink: {0}"
@@ -488,7 +488,7 @@ msgstr "Rechercher un nom d'utilisateur (minuscules)"
 
 msgctxt "#30611"
 msgid "Fuzzy search username (lowercase)"
-msgstr "Recherche approximative de nom d'utilisateur (minuscules)"
+msgstr "Recherche partielle de nom d'utilisateur (minuscules)"
 
 msgctxt "#30612"
 msgid "Deleted {0} thumbnail files and database entries"
@@ -496,7 +496,7 @@ msgstr "{0} miniatures et entrées de base de données supprimées"
 
 msgctxt "#30620"
 msgid "Backup path is empty. Please set a valid path in settings menu under \"Favourites\" first."
-msgstr "Le chemin de sauvegarde est vide. Définissez d'abord un chemin valide dans les réglages sous \"Favoris\"."
+msgstr "Aucun dossier de sauvegarde défini. Définissez d'abord un chemin valide dans les réglages sous \"Favoris\"."
 
 msgctxt "#30621"
 msgid "Do you really want to backup your favourites database?\nThis will overwrite any existing backup file."
@@ -524,7 +524,7 @@ msgstr "Le fichier des favoris est vide. Rien à sauvegarder."
 
 msgctxt "#30627"
 msgid "Restore path is empty. Please set a valid path in settings menu under \"Favourites\" first."
-msgstr "Le chemin de restauration est vide. Définissez d'abord un chemin valide dans les réglages sous \"Favoris\"."
+msgstr "Aucun dossier de restauration défini. Définissez d'abord un chemin valide dans les réglages sous \"Favoris\"."
 
 msgctxt "#30628"
 msgid "Do you really want to restore your favourites database?\nThis will overwrite your current favourites!"

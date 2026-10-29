@@ -56,7 +56,7 @@ msgstr "Verwijdert gecachete miniaturen telkens wanneer een lijst wordt geopend.
 
 msgctxt "#30030"
 msgid "Scraper"
-msgstr "Ophalen"
+msgstr "Gegevens ophalen"
 
 msgctxt "#30031"
 msgid "Timeout"
@@ -176,7 +176,7 @@ msgstr "Zoeken"
 
 msgctxt "#30506"
 msgid "Fuzzy search"
-msgstr "Vaag zoeken"
+msgstr "Zoeken op deel van naam"
 
 msgctxt "#30507"
 msgid "Tools"
@@ -284,7 +284,7 @@ msgstr "{0}-{1} jaar"
 
 msgctxt "#30544"
 msgid "Mature cams (50+)"
-msgstr "Rijpe cams (50+)"
+msgstr "Mature cams (50+)"
 
 msgctxt "#30545"
 msgid "North american cams"
@@ -348,7 +348,7 @@ msgstr "Echte naam: {0}"
 
 msgctxt "#30564"
 msgid "Body decorations: {0}"
-msgstr "Lichaamsversiering: {0}"
+msgstr "Tatoeages/piercings: {0}"
 
 msgctxt "#30565"
 msgid "Smoke/drink: {0}"
@@ -488,7 +488,7 @@ msgstr "Gebruikersnaam zoeken (kleine letters)"
 
 msgctxt "#30611"
 msgid "Fuzzy search username (lowercase)"
-msgstr "Gebruikersnaam vaag zoeken (kleine letters)"
+msgstr "Gebruikersnaam zoeken op deel van naam (kleine letters)"
 
 msgctxt "#30612"
 msgid "Deleted {0} thumbnail files and database entries"
@@ -496,7 +496,7 @@ msgstr "{0} miniaturen en database-items verwijderd"
 
 msgctxt "#30620"
 msgid "Backup path is empty. Please set a valid path in settings menu under \"Favourites\" first."
-msgstr "Het back-uppad is leeg. Stel eerst een geldig pad in bij de instellingen onder \"Favorieten\"."
+msgstr "Geen back-upmap ingesteld. Stel eerst een geldig pad in bij de instellingen onder \"Favorieten\"."
 
 msgctxt "#30621"
 msgid "Do you really want to backup your favourites database?\nThis will overwrite any existing backup file."
@@ -524,7 +524,7 @@ msgstr "Het favorietenbestand is leeg. Er is niets om te back-uppen."
 
 msgctxt "#30627"
 msgid "Restore path is empty. Please set a valid path in settings menu under \"Favourites\" first."
-msgstr "Het herstelpad is leeg. Stel eerst een geldig pad in bij de instellingen onder \"Favorieten\"."
+msgstr "Geen herstelmap ingesteld. Stel eerst een geldig pad in bij de instellingen onder \"Favorieten\"."
 
 msgctxt "#30628"
 msgid "Do you really want to restore your favourites database?\nThis will overwrite your current favourites!"

@@ -176,7 +176,7 @@ msgstr "Pesquisar"
 
 msgctxt "#30506"
 msgid "Fuzzy search"
-msgstr "Pesquisa aproximada"
+msgstr "Pesquisa parcial"
 
 msgctxt "#30507"
 msgid "Tools"
@@ -348,7 +348,7 @@ msgstr "Nome real: {0}"
 
 msgctxt "#30564"
 msgid "Body decorations: {0}"
-msgstr "Decorações corporais: {0}"
+msgstr "Tatuagens/piercings: {0}"
 
 msgctxt "#30565"
 msgid "Smoke/drink: {0}"
@@ -488,7 +488,7 @@ msgstr "Pesquisar nome de usuário (minúsculas)"
 
 msgctxt "#30611"
 msgid "Fuzzy search username (lowercase)"
-msgstr "Pesquisa aproximada de nome de usuário (minúsculas)"
+msgstr "Pesquisa parcial de nome de usuário (minúsculas)"
 
 msgctxt "#30612"
 msgid "Deleted {0} thumbnail files and database entries"
@@ -496,7 +496,7 @@ msgstr "{0} miniaturas e entradas do banco de dados excluídas"
 
 msgctxt "#30620"
 msgid "Backup path is empty. Please set a valid path in settings menu under \"Favourites\" first."
-msgstr "O caminho de backup está vazio. Defina antes um caminho válido nas configurações em \"Favoritos\"."
+msgstr "Nenhuma pasta de backup definida. Defina antes um caminho válido nas configurações em \"Favoritos\"."
 
 msgctxt "#30621"
 msgid "Do you really want to backup your favourites database?\nThis will overwrite any existing backup file."
@@ -524,7 +524,7 @@ msgstr "O arquivo de favoritos está vazio. Nada para salvar."
 
 msgctxt "#30627"
 msgid "Restore path is empty. Please set a valid path in settings menu under \"Favourites\" first."
-msgstr "O caminho de restauração está vazio. Defina antes um caminho válido nas configurações em \"Favoritos\"."
+msgstr "Nenhuma pasta de restauração definida. Defina antes um caminho válido nas configurações em \"Favoritos\"."
 
 msgctxt "#30628"
 msgid "Do you really want to restore your favourites database?\nThis will overwrite your current favourites!"
