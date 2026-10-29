@@ -119,6 +119,26 @@ msgctxt "#30066"
 msgid "Español"
 msgstr ""
 
+msgctxt "#30067"
+msgid "Français"
+msgstr ""
+
+msgctxt "#30068"
+msgid "Italiano"
+msgstr ""
+
+msgctxt "#30069"
+msgid "Português (Brasil)"
+msgstr ""
+
+msgctxt "#30070"
+msgid "Nederlands"
+msgstr ""
+
+msgctxt "#30071"
+msgid "Polski"
+msgstr ""
+
 msgctxt "#30100"
 msgid "10"
 msgstr ""

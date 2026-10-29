@@ -1,0 +1,552 @@
+# Kodi Media Center language file
+# Addon Name: CB20
+# Addon id: plugin.video.cb20
+# Addon Provider: aitschti
+msgid ""
+msgstr ""
+"Project-Id-Version: Kodi Addons\n"
+"Report-Msgid-Bugs-To: last5mins@yandex.com\n"
+"POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: MS\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr_FR\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#30010"
+msgid "Favourites"
+msgstr "Favoris"
+
+msgctxt "#30011"
+msgid "Backup folder"
+msgstr "Dossier de sauvegarde"
+
+msgctxt "#30012"
+msgid "Backup favourites"
+msgstr "Sauvegarder les favoris"
+
+msgctxt "#30013"
+msgid "Restore favourites"
+msgstr "Restaurer les favoris"
+
+msgctxt "#30014"
+msgid "Folder for the favourites backup file. Choose a writable source from the file manager."
+msgstr "Dossier du fichier de sauvegarde des favoris. Choisissez une source accessible en écriture dans le gestionnaire de fichiers."
+
+msgctxt "#30015"
+msgid "Saves the favourites to the backup folder. An existing backup is overwritten."
+msgstr "Enregistre les favoris dans le dossier de sauvegarde. Une sauvegarde existante est écrasée."
+
+msgctxt "#30016"
+msgid "Replaces the current favourites with the backup from the backup folder."
+msgstr "Remplace les favoris actuels par la sauvegarde du dossier de sauvegarde."
+
+msgctxt "#30020"
+msgid "Thumbnails"
+msgstr "Miniatures"
+
+msgctxt "#30021"
+msgid "Delete thumbnails every time you open a list"
+msgstr "Supprimer les miniatures à chaque ouverture d'une liste"
+
+msgctxt "#30022"
+msgid "Deletes cached preview images every time a list is opened. Shows current pictures, but sends more requests to the website."
+msgstr "Supprime les miniatures en cache à chaque ouverture d'une liste. Affiche des images à jour, mais envoie plus de requêtes au site web."
+
+msgctxt "#30030"
+msgid "Scraper"
+msgstr "Récupération"
+
+msgctxt "#30031"
+msgid "Timeout"
+msgstr "Délai d'attente"
+
+msgctxt "#30032"
+msgid "How long to wait for a response from the website before giving up (seconds)."
+msgstr "Durée d'attente d'une réponse du site web avant d'abandonner (secondes)."
+
+msgctxt "#30040"
+msgid "Cams"
+msgstr "Cams"
+
+msgctxt "#30041"
+msgid "Max number of cams per page"
+msgstr "Nombre maximal de cams par page"
+
+msgctxt "#30050"
+msgid "Tags"
+msgstr "Tags"
+
+msgctxt "#30051"
+msgid "Sort tags by"
+msgstr "Trier les tags par"
+
+msgctxt "#30052"
+msgid "Max number of tags per page"
+msgstr "Nombre maximal de tags par page"
+
+msgctxt "#30053"
+msgid "Order of the tag list: alphabetically by name, or by number of rooms or viewers (highest first)."
+msgstr "Ordre de la liste des tags : alphabétique par nom, ou par nombre de salons ou de spectateurs (le plus élevé en premier)."
+
+msgctxt "#30060"
+msgid "Language"
+msgstr "Langue"
+
+msgctxt "#30061"
+msgid "Add-on language"
+msgstr "Langue de l'add-on"
+
+msgctxt "#30062"
+msgid "Kodi default"
+msgstr "Langue de Kodi"
+
+msgctxt "#30063"
+msgid "English"
+msgstr "English"
+
+msgctxt "#30064"
+msgid "Deutsch"
+msgstr "Deutsch"
+
+msgctxt "#30065"
+msgid "Language of the add-on's menus, lists and dialogs. This settings dialog always uses the Kodi language."
+msgstr "Langue des menus, listes et dialogues de l'add-on. Cette fenêtre de réglages utilise toujours la langue de Kodi."
+
+msgctxt "#30066"
+msgid "Español"
+msgstr "Español"
+
+msgctxt "#30067"
+msgid "Français"
+msgstr "Français"
+
+msgctxt "#30068"
+msgid "Italiano"
+msgstr "Italiano"
+
+msgctxt "#30069"
+msgid "Português (Brasil)"
+msgstr "Português (Brasil)"
+
+msgctxt "#30070"
+msgid "Nederlands"
+msgstr "Nederlands"
+
+msgctxt "#30071"
+msgid "Polski"
+msgstr "Polski"
+
+msgctxt "#30110"
+msgid "Name"
+msgstr "Nom"
+
+msgctxt "#30111"
+msgid "Rooms"
+msgstr "Salons"
+
+msgctxt "#30112"
+msgid "Viewers"
+msgstr "Spectateurs"
+
+msgctxt "#30500"
+msgid "Categories - All"
+msgstr "Catégories - Toutes"
+
+msgctxt "#30501"
+msgid "Categories - Female"
+msgstr "Catégories - Femmes"
+
+msgctxt "#30502"
+msgid "Categories - Male"
+msgstr "Catégories - Hommes"
+
+msgctxt "#30503"
+msgid "Categories - Couple"
+msgstr "Catégories - Couples"
+
+msgctxt "#30504"
+msgid "Categories - Trans"
+msgstr "Catégories - Trans"
+
+msgctxt "#30505"
+msgid "Search"
+msgstr "Rechercher"
+
+msgctxt "#30506"
+msgid "Fuzzy search"
+msgstr "Recherche approximative"
+
+msgctxt "#30507"
+msgid "Tools"
+msgstr "Outils"
+
+msgctxt "#30510"
+msgid "Show cams by categories featured, female, male, couple, trans."
+msgstr "Afficher les cams par catégories : en vedette, femmes, hommes, couples, trans."
+
+msgctxt "#30511"
+msgid "Show female cams only."
+msgstr "Afficher uniquement les cams de femmes."
+
+msgctxt "#30512"
+msgid "Show male cams only."
+msgstr "Afficher uniquement les cams d'hommes."
+
+msgctxt "#30513"
+msgid "Show couple cams only."
+msgstr "Afficher uniquement les cams de couples."
+
+msgctxt "#30514"
+msgid "Show trans cams only."
+msgstr "Afficher uniquement les cams trans."
+
+msgctxt "#30515"
+msgid "Show cams by tags for above categories. "
+msgstr "Afficher les cams par tags pour les catégories ci-dessus."
+
+msgctxt "#30516"
+msgid "Favourites list. Offline cams will have default picture."
+msgstr "Liste des favoris. Les cams hors ligne ont une image par défaut."
+
+msgctxt "#30517"
+msgid "Search for an exact username.\nShows on- AND offline cams."
+msgstr "Rechercher un nom d'utilisateur exact.\nAffiche les cams en ligne ET hors ligne."
+
+msgctxt "#30518"
+msgid "List cams containing term in username.\nONLINE CAMS ONLY!"
+msgstr "Lister les cams dont le nom d'utilisateur contient le terme.\nCAMS EN LIGNE UNIQUEMENT !"
+
+msgctxt "#30519"
+msgid "Some tools for cleanup and favourites."
+msgstr "Outils de nettoyage et de gestion des favoris."
+
+msgctxt "#30520"
+msgid "Tags - Featured"
+msgstr "Tags - En vedette"
+
+msgctxt "#30521"
+msgid "Tags - Female"
+msgstr "Tags - Femmes"
+
+msgctxt "#30522"
+msgid "Tags - Male"
+msgstr "Tags - Hommes"
+
+msgctxt "#30523"
+msgid "Tags - Couple"
+msgstr "Tags - Couples"
+
+msgctxt "#30524"
+msgid "Tags - Transsexual"
+msgstr "Tags - Trans"
+
+msgctxt "#30530"
+msgid "Backup Favourites"
+msgstr "Sauvegarder les favoris"
+
+msgctxt "#30531"
+msgid "Restore Favourites"
+msgstr "Restaurer les favoris"
+
+msgctxt "#30532"
+msgid "Delete Thumbnails"
+msgstr "Supprimer les miniatures"
+
+msgctxt "#30533"
+msgid "Backup favourites (Set backup location in settings first). \nExisting favourites file will be overwritten without warning."
+msgstr "Sauvegarder les favoris (définissez d'abord l'emplacement de sauvegarde dans les réglages).\nUn fichier de sauvegarde existant est écrasé sans avertissement."
+
+msgctxt "#30534"
+msgid "Restore your favourites from backup location."
+msgstr "Restaurer les favoris depuis l'emplacement de sauvegarde."
+
+msgctxt "#30535"
+msgid "Delete cached chaturbate related thumbnail files and database entries."
+msgstr "Supprimer les miniatures Chaturbate en cache et les entrées de base de données associées."
+
+msgctxt "#30540"
+msgid "All"
+msgstr "Toutes"
+
+msgctxt "#30541"
+msgid "New cams"
+msgstr "Nouvelles cams"
+
+msgctxt "#30542"
+msgid "Teen cams (18+)"
+msgstr "Cams teen (18+)"
+
+msgctxt "#30543"
+msgid "{0}-{1} cams"
+msgstr "{0}-{1} ans"
+
+msgctxt "#30544"
+msgid "Mature cams (50+)"
+msgstr "Cams matures (50+)"
+
+msgctxt "#30545"
+msgid "North american cams"
+msgstr "Cams d'Amérique du Nord"
+
+msgctxt "#30546"
+msgid "South american cams"
+msgstr "Cams d'Amérique du Sud"
+
+msgctxt "#30547"
+msgid "Euro russian cams"
+msgstr "Cams d'Europe/Russie"
+
+msgctxt "#30548"
+msgid "Asian cams"
+msgstr "Cams d'Asie"
+
+msgctxt "#30549"
+msgid "Other region cams"
+msgstr "Cams d'autres régions"
+
+msgctxt "#30550"
+msgid "Gaming cams"
+msgstr "Cams gaming"
+
+msgctxt "#30555"
+msgid "Age: {0}"
+msgstr "Âge : {0}"
+
+msgctxt "#30556"
+msgid "Label: {0}"
+msgstr "Label : {0}"
+
+msgctxt "#30557"
+msgid "Viewers: {0}"
+msgstr "Spectateurs : {0}"
+
+msgctxt "#30558"
+msgid "Online: {0}"
+msgstr "En ligne : {0}"
+
+msgctxt "#30559"
+msgid "Followers: {0}"
+msgstr "Abonnés : {0}"
+
+msgctxt "#30560"
+msgid "Location: {0}"
+msgstr "Lieu : {0}"
+
+msgctxt "#30561"
+msgid "Age: {0} ({1})"
+msgstr "Âge : {0} ({1})"
+
+msgctxt "#30562"
+msgid "I am: {0}"
+msgstr "Je suis : {0}"
+
+msgctxt "#30563"
+msgid "Real name: {0}"
+msgstr "Vrai nom : {0}"
+
+msgctxt "#30564"
+msgid "Body decorations: {0}"
+msgstr "Décorations corporelles : {0}"
+
+msgctxt "#30565"
+msgid "Smoke/drink: {0}"
+msgstr "Fumer/boire : {0}"
+
+msgctxt "#30566"
+msgid "Body type: {0}"
+msgstr "Morphologie : {0}"
+
+msgctxt "#30567"
+msgid "Languages: {0}"
+msgstr "Langues : {0}"
+
+msgctxt "#30568"
+msgid "Last broadcast: {0}"
+msgstr "Dernière diffusion : {0}"
+
+msgctxt "#30569"
+msgid "Fan club price: {0}"
+msgstr "Prix du fan club : {0}"
+
+msgctxt "#30570"
+msgid "User is not available"
+msgstr "Utilisateur non disponible"
+
+msgctxt "#30571"
+msgid "Status: {0}"
+msgstr "Statut : {0}"
+
+msgctxt "#30572"
+msgid "User is not live at the moment"
+msgstr "L'utilisateur n'est pas en direct pour le moment"
+
+msgctxt "#30573"
+msgid "Public"
+msgstr "Public"
+
+msgctxt "#30574"
+msgid "Private Session"
+msgstr "Session privée"
+
+msgctxt "#30575"
+msgid "Hidden"
+msgstr "Caché"
+
+msgctxt "#30576"
+msgid "Offline"
+msgstr "Hors ligne"
+
+msgctxt "#30577"
+msgid "private"
+msgstr "privé"
+
+msgctxt "#30578"
+msgid "hidden"
+msgstr "caché"
+
+msgctxt "#30579"
+msgid "offline"
+msgstr "hors ligne"
+
+msgctxt "#30580"
+msgid "unknown"
+msgstr "inconnu"
+
+msgctxt "#30585"
+msgid "Remove favourite"
+msgstr "Retirer des favoris"
+
+msgctxt "#30586"
+msgid "Refresh thumbnails"
+msgstr "Actualiser les miniatures"
+
+msgctxt "#30587"
+msgid "Add as favourite"
+msgstr "Ajouter aux favoris"
+
+msgctxt "#30588"
+msgid "Add user to favourites"
+msgstr "Ajouter l'utilisateur aux favoris"
+
+msgctxt "#30589"
+msgid "Back to first page"
+msgstr "Retour à la première page"
+
+msgctxt "#30590"
+msgid "Back to main menu"
+msgstr "Retour au menu principal"
+
+msgctxt "#30595"
+msgid "Page {0} of {1}"
+msgstr "Page {0} sur {1}"
+
+msgctxt "#30596"
+msgid "Next page ({0} of {1})"
+msgstr "Page suivante ({0} sur {1})"
+
+msgctxt "#30600"
+msgid "Error"
+msgstr "Erreur"
+
+msgctxt "#30602"
+msgid "No cams found matching keywords."
+msgstr "Aucune cam ne correspond aux mots-clés."
+
+msgctxt "#30603"
+msgid "Error extracting roomlist from JSON."
+msgstr "Erreur lors de l'extraction de la liste des salons depuis le JSON."
+
+msgctxt "#30604"
+msgid "Error listing available cams. Could not fetch JSON from API."
+msgstr "Erreur lors de l'affichage des cams. Impossible de récupérer le JSON depuis l'API."
+
+msgctxt "#30605"
+msgid "User issue (404 error)"
+msgstr "Problème d'utilisateur (erreur 404)"
+
+msgctxt "#30606"
+msgid "Username does not exist anymore. If this message persists, this user is safe to delete."
+msgstr "Ce nom d'utilisateur n'existe plus. Si ce message persiste, vous pouvez supprimer cet utilisateur sans risque."
+
+msgctxt "#30607"
+msgid "Connection error"
+msgstr "Erreur de connexion"
+
+msgctxt "#30608"
+msgid "Could not reach Chaturbate servers. Please try again."
+msgstr "Impossible de joindre les serveurs de Chaturbate. Veuillez réessayer."
+
+msgctxt "#30609"
+msgid "Username does not exist. Please try again."
+msgstr "Ce nom d'utilisateur n'existe pas. Veuillez réessayer."
+
+msgctxt "#30610"
+msgid "Search username (lowercase)"
+msgstr "Rechercher un nom d'utilisateur (minuscules)"
+
+msgctxt "#30611"
+msgid "Fuzzy search username (lowercase)"
+msgstr "Recherche approximative de nom d'utilisateur (minuscules)"
+
+msgctxt "#30612"
+msgid "Deleted {0} thumbnail files and database entries"
+msgstr "{0} miniatures et entrées de base de données supprimées"
+
+msgctxt "#30620"
+msgid "Backup path is empty. Please set a valid path in settings menu under \"Favourites\" first."
+msgstr "Le chemin de sauvegarde est vide. Définissez d'abord un chemin valide dans les réglages sous \"Favoris\"."
+
+msgctxt "#30621"
+msgid "Do you really want to backup your favourites database?\nThis will overwrite any existing backup file."
+msgstr "Voulez-vous vraiment sauvegarder la base de données des favoris ?\nToute sauvegarde existante sera écrasée."
+
+msgctxt "#30622"
+msgid "Yes, backup"
+msgstr "Oui, sauvegarder"
+
+msgctxt "#30623"
+msgid "Cancel"
+msgstr "Annuler"
+
+msgctxt "#30624"
+msgid "Backup of favourites to backup path successful."
+msgstr "Sauvegarde des favoris réussie."
+
+msgctxt "#30625"
+msgid "Something went wrong."
+msgstr "Une erreur s'est produite."
+
+msgctxt "#30626"
+msgid "Favourites file is empty. Nothing to backup."
+msgstr "Le fichier des favoris est vide. Rien à sauvegarder."
+
+msgctxt "#30627"
+msgid "Restore path is empty. Please set a valid path in settings menu under \"Favourites\" first."
+msgstr "Le chemin de restauration est vide. Définissez d'abord un chemin valide dans les réglages sous \"Favoris\"."
+
+msgctxt "#30628"
+msgid "Do you really want to restore your favourites database?\nThis will overwrite your current favourites!"
+msgstr "Voulez-vous vraiment restaurer la base de données des favoris ?\nVos favoris actuels seront écrasés !"
+
+msgctxt "#30629"
+msgid "Yes, restore"
+msgstr "Oui, restaurer"
+
+msgctxt "#30630"
+msgid "Restore of favourites successful."
+msgstr "Restauration des favoris réussie."
+
+msgctxt "#30631"
+msgid "No valid file found in restore location. Make a backup first or check location."
+msgstr "Aucun fichier valide trouvé à l'emplacement de restauration. Faites d'abord une sauvegarde ou vérifiez l'emplacement."
+
+msgctxt "#30640"
+msgid "Done"
+msgstr "Terminé"
+
+msgctxt "#30641"
+msgid "Database and thumbnails cleaned up!"
+msgstr "Base de données et miniatures nettoyées !"
