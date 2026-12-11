@@ -132,6 +132,7 @@ def _bind_manifest_socket():
     """Bind a listening socket on a free port. Returns (socket, url) or (None, None)."""
     for port in range(34521, 34526):
         srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
             srv.bind(('127.0.0.1', port))
             srv.listen(4)
