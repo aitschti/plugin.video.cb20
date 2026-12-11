@@ -62,18 +62,6 @@ msgctxt "#30022"
 msgid "Deletes cached preview images every time a list is opened. Shows current pictures, but sends more requests to the website."
 msgstr "Verwijdert gecachete miniaturen telkens wanneer een lijst wordt geopend. Toont actuele afbeeldingen, maar stuurt meer verzoeken naar de website."
 
-msgctxt "#30030"
-msgid "Scraper"
-msgstr "Gegevens ophalen"
-
-msgctxt "#30031"
-msgid "Timeout"
-msgstr "Time-out"
-
-msgctxt "#30032"
-msgid "How long to wait for a response from the website before giving up (seconds)."
-msgstr "Hoe lang op een antwoord van de website wordt gewacht voordat wordt afgebroken (seconden)."
-
 msgctxt "#30040"
 msgid "Cams"
 msgstr "Cams"
@@ -565,11 +553,3 @@ msgstr "Favorieten succesvol hersteld."
 msgctxt "#30631"
 msgid "No valid file found in restore location. Make a backup first or check location."
 msgstr "Geen geldig bestand gevonden op de herstellocatie. Maak eerst een back-up of controleer de locatie."
-
-msgctxt "#30640"
-msgid "Done"
-msgstr "Klaar"
-
-msgctxt "#30641"
-msgid "Database and thumbnails cleaned up!"
-msgstr "Database en miniaturen opgeschoond!"

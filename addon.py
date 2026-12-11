@@ -23,12 +23,6 @@ ADDON_SHORTNAME = "CB20"
 BASE_DIR = os.path.dirname(__file__)
 DB_FAVOURITES_FILE = "favourites-cb.db"
 DB_FAVOURITES = xbmcvfs.translatePath("special://profile/addon_data/%s/%s" % (ADDON_NAME, DB_FAVOURITES_FILE))
-DB_TEXTURES = xbmcvfs.translatePath("special://userdata/Database/Textures13.db")
-PATH_THUMBS = xbmcvfs.translatePath("special://userdata/Thumbnails/")
-
-# Queries
-Q_THUMBNAILS = "SELECT url,cachedurl FROM texture WHERE url LIKE '%thumb.live.mmcdn.com%'"
-Q_DEL_THUMBNAILS = "DELETE FROM texture WHERE url LIKE '%thumb.live.mmcdn.com%'"
 
 # Addon init
 PLUGIN_ID = int(sys.argv[1])
@@ -36,6 +30,7 @@ ADDON = xbmcaddon.Addon(id=ADDON_NAME)
 
 # Localized strings: L(id, "en_gb text"), language from setting ui_language
 from resources.lib.lang import L
+from resources.lib.thumbnails import delete_thumbnails
 
 # Thumbnail URL constants
 THUMB_WIDE    = "https://thumb.live.mmcdn.com/riw/{0}.jpg"
@@ -86,7 +81,7 @@ USER_STATES_NICE = {
 }
     
 DEL_THUMBS_ON_STARTUP = ADDON.getSettingBool('del_thumbs_on_startup')
-REQUEST_TIMEOUT = ADDON.getSettingInt('request_timeout')
+REQUEST_TIMEOUT = 10  # seconds for every request to the site
 FAV_STATUS_WORKERS = 10
 TAG_SORT_BY_OPTIONS = ["ht", "-rc", "-vc"]
 TAG_SORT_BY_STD = TAG_SORT_BY_OPTIONS[ADDON.getSettingInt('tag_sort_by')]
@@ -180,7 +175,7 @@ def _fetch_manifest_content(url):
     from urllib.parse import urljoin
     req = urllib.request.Request(url, headers={**REQUEST_HEADERS, 'Accept': '*/*'})
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
             raw = resp.read()
             if 'gzip' in (resp.headers.get('Content-Encoding') or '').lower():
                 import gzip
@@ -888,31 +883,8 @@ def tool_thumbnails_delete():
     # Summary dialog
     xbmcgui.Dialog().ok(L(30532, "Delete Thumbnails"), L(30612, "Deleted {0} thumbnail files and database entries").format(rc))
 
-def tool_thumbnails_delete2():   
-    # Connect to textures db
-    conn = sqlite3.connect(DB_TEXTURES)
-    # Set cursors
-    cur = conn.cursor()
-    cur_del = conn.cursor()
-    # Delete thimbnail files
-    cur.execute(Q_THUMBNAILS)
-    rc = 0
-    rows = cur.fetchall()
-    for row in rows:
-        rc = rc + 1
-        #xbmc.log("Thumb: " + PATH_THUMBS + str(row[1]),1)
-        if os.path.exists(PATH_THUMBS + str(row[1])):
-            os.remove(PATH_THUMBS + str(row[1]))
-            #xbmc.log("The file has been successfully deleted.",1)
-        else:
-            #xbmc.log("The file does not exist.",1)
-            pass
-    # Delete entries from db
-    cur_del.execute(Q_DEL_THUMBNAILS)
-    conn.commit()
-    # Close connection
-    conn.close()
-    # Return number of entries found and log
+def tool_thumbnails_delete2():
+    rc = delete_thumbnails()
     xbmc.log(ADDON_SHORTNAME + ": Deleted %s thumbnail files and database entries" % (str(rc)),1)
     return rc
 
@@ -984,7 +956,7 @@ def get_hls_url(actor):
     endpoint = HLS_EDGE_ENDPOINT
     try:
         req = urllib.request.Request(endpoint, data=post_data, headers=headers)
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
             raw = resp.read()
             enc = (resp.headers.get('Content-Encoding') or '').lower()
             if 'gzip' in enc:
