@@ -10,6 +10,8 @@ Tested on Android (Fire TV) and Windows, should work fine with other Linux syste
 - Pagination for listings (set cams per page and type of listing in settings)
 - Search for cam (exact name and fuzzy search)
 - Favourites list (with backup/restore function. Set path in settings first!)
+- Online status of favourites, checked when opening the list: live cams show their preview image, all others a status icon (offline, private, group/hidden, away) and the status in the label. Can be turned off in settings.
+- Selecting a cam that is not available only shows its status, a stream that is already playing keeps running.
 - When streaming a cam use info button for additional info about the room.
 - Languages: English, German, Spanish, French, Italian, Portuguese (Brazil), Dutch and Polish. Follows the Kodi language by default, can be set separately in the add-on settings.
 
