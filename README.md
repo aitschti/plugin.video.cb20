@@ -11,6 +11,7 @@ Tested on Android (Fire TV) and Windows, should work fine with other Linux syste
 - Search for cam (exact name and fuzzy search)
 - Favourites list (with backup/restore function. Set path in settings first!)
 - When streaming a cam use info button for additional info about the room.
+- Languages: English, German, Spanish, French, Italian, Portuguese (Brazil), Dutch and Polish. Follows the Kodi language by default, can be set separately in the add-on settings.
 
 ## Recommended settings
 
@@ -18,11 +19,3 @@ Tested on Android (Fire TV) and Windows, should work fine with other Linux syste
 - "Info wall" is the recommended view for listings as you get a little more details about the cam
 - Sort by play counter, descending (shows and sort by viewer number)
 - Check setting for thumbnails to "Delete thumbnails every time you open a list". This will send a lot more requests to the site, but you will get newest preview images. Otherwise Kodi will serve cached versions and therefore possibly outdated images, if you do not clean caches otherwise. Default off to minimize requests.
-
-## Todo
-
-- multi language (english only for the moment)
-
-Hope you enjoy!
-
-(A version for stripchat with similar features available in other repository)
