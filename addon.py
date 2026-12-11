@@ -307,6 +307,8 @@ def tool_fav_restore():
 def connect_favourites_db():
     "Connect to favourites database and create one, if it does not exist."
 
+    # The add-on data folder does not exist yet on a fresh install
+    xbmcvfs.mkdirs(os.path.dirname(DB_FAVOURITES))
     db_con = sqlite3.connect(DB_FAVOURITES)
     c = db_con.cursor()
     try:
