@@ -42,6 +42,14 @@ msgctxt "#30016"
 msgid "Replaces the current favourites with the backup from the backup folder."
 msgstr "Remplace les favoris actuels par la sauvegarde du dossier de sauvegarde."
 
+msgctxt "#30017"
+msgid "Check online status"
+msgstr "Vérifier le statut en ligne"
+
+msgctxt "#30018"
+msgid "Checks the status of all favourites when opening the list. Takes a moment for long lists."
+msgstr "Vérifie le statut de tous les favoris à l'ouverture de la liste. Prend un moment pour les longues listes."
+
 msgctxt "#30020"
 msgid "Thumbnails"
 msgstr "Miniatures"
@@ -207,8 +215,8 @@ msgid "Show cams by tags for above categories. "
 msgstr "Afficher les cams par tags pour les catégories ci-dessus."
 
 msgctxt "#30516"
-msgid "Favourites list. Offline cams will have default picture."
-msgstr "Liste des favoris. Les cams hors ligne ont une image par défaut."
+msgid "Favourites list. The online status is checked when opening the list (can be turned off in settings)."
+msgstr "Liste des favoris. Le statut en ligne est vérifié à l'ouverture de la liste (désactivable dans les paramètres)."
 
 msgctxt "#30517"
 msgid "Search for an exact username.\nShows on- AND offline cams."
@@ -414,6 +422,14 @@ msgctxt "#30580"
 msgid "unknown"
 msgstr "inconnu"
 
+msgctxt "#30581"
+msgid "Away"
+msgstr "Absent"
+
+msgctxt "#30582"
+msgid "Group show"
+msgstr "Show de groupe"
+
 msgctxt "#30585"
 msgid "Remove favourite"
 msgstr "Retirer des favoris"
@@ -493,6 +509,14 @@ msgstr "Recherche partielle de nom d'utilisateur (minuscules)"
 msgctxt "#30612"
 msgid "Deleted {0} thumbnail files and database entries"
 msgstr "{0} miniatures et entrées de base de données supprimées"
+
+msgctxt "#30613"
+msgid "Checking favourites"
+msgstr "Vérification des favoris"
+
+msgctxt "#30614"
+msgid "{0} of {1} checked"
+msgstr "{0} sur {1} vérifiés"
 
 msgctxt "#30620"
 msgid "Backup path is empty. Please set a valid path in settings menu under \"Favourites\" first."

@@ -14,6 +14,7 @@ import socket
 import urllib.request
 import urllib.parse
 import urllib.error
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 
 # Config constants
@@ -40,6 +41,16 @@ from resources.lib.lang import L
 THUMB_WIDE    = "https://thumb.live.mmcdn.com/riw/{0}.jpg"
 THUMB_SQUARE  = "https://thumb.live.mmcdn.com/ri/{0}.jpg"
 
+# Status icons for favourites that are not public
+MEDIA_DIR = os.path.join(BASE_DIR, "resources", "media")
+STATUS_ICONS = {
+    'private' : os.path.join(MEDIA_DIR, "icon-pvt.png"),
+    'group'   : os.path.join(MEDIA_DIR, "icon-grp.png"),
+    'hidden'  : os.path.join(MEDIA_DIR, "icon-grp.png"),
+    'away'    : os.path.join(MEDIA_DIR, "icon-idle.png"),
+    'offline' : os.path.join(MEDIA_DIR, "icon-off.png"),
+}
+
 # Headers
 REQUEST_HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.178 Safari/537.36',
@@ -60,18 +71,23 @@ HLS_EDGE_ENDPOINT    = "https://chaturbate.com/get_edge_hls_url_ajax/"
 USER_STATES = {
     'public' : '',
     'private' : 'pvt',
+    'group' : 'grp',
     'hidden' : 'hidden',
+    'away' : 'away',
     'offline' : 'off'
 }
 USER_STATES_NICE = {
     'public' : L(30573, "Public"),
     'private' : L(30574, "Private Session"),
+    'group' : L(30582, "Group show"),
     'hidden' : L(30575, "Hidden"),
+    'away' : L(30581, "Away"),
     'offline' : L(30576, "Offline")
 }
     
 DEL_THUMBS_ON_STARTUP = ADDON.getSettingBool('del_thumbs_on_startup')
 REQUEST_TIMEOUT = ADDON.getSettingInt('request_timeout')
+FAV_STATUS_WORKERS = 10
 TAG_SORT_BY_OPTIONS = ["ht", "-rc", "-vc"]
 TAG_SORT_BY_STD = TAG_SORT_BY_OPTIONS[ADDON.getSettingInt('tag_sort_by')]
 TAG_LIST_LIMITS = [10, 25, 50, 75, 100]
@@ -87,7 +103,7 @@ SITE_MENU = ((L(30500, "Categories - All"), "catlist", L(30510, "Show cams by ca
              (L(30503, "Categories - Couple"), "catlist&genders=c", L(30513, "Show couple cams only.")),
              (L(30504, "Categories - Trans"), "catlist&genders=t", L(30514, "Show trans cams only.")),
              (L(30050, "Tags"), "tagsmenu", L(30515, "Show cams by tags for above categories. ")),
-             (L(30010, "Favourites"), "favourites", L(30516, "Favourites list. Offline cams will have default picture.")),
+             (L(30010, "Favourites"), "favourites", L(30516, "Favourites list. The online status is checked when opening the list (can be turned off in settings).")),
              (L(30505, "Search"), "search", L(30517, "Search for an exact username.\nShows on- AND offline cams.")),
              (L(30506, "Fuzzy search"), "fuzzy", L(30518, "List cams containing term in username.\nONLINE CAMS ONLY!")),
              (L(30507, "Tools"), "tools", L(30519, "Some tools for cleanup and favourites."))
@@ -319,13 +335,19 @@ def get_favourites():
         res.append((user[0]))
     res.sort()
 
+    statuses = {}
+    if ADDON.getSettingBool('fav_check_online_status'):
+        statuses = fetch_room_statuses(res)
+
     # Build kodi listems for virtual directory
     items = []
     for item in res:
         url = sys.argv[0] + '?playactor=' + item
         li = xbmcgui.ListItem(item)
-        li.setLabel(item)
-        li.setArt({'icon': THUMB_SQUARE.format(item), 'thumb': THUMB_SQUARE.format(item)})
+        if item in statuses:
+            set_fav_item_status(li, item, statuses[item])
+        else:
+            li.setArt({'icon': THUMB_SQUARE.format(item), 'thumb': THUMB_SQUARE.format(item)})
 
         # Context menu
         commands = []
@@ -341,6 +363,48 @@ def get_favourites():
     xbmcplugin.addSortMethod(int(sys.argv[1]), xbmcplugin.SORT_METHOD_LABEL)
     xbmcplugin.addDirectoryItems(PLUGIN_ID, items)
     xbmcplugin.endOfDirectory(PLUGIN_ID)
+
+def fetch_room_statuses(usernames):
+    """Fetch the room status of all usernames in parallel, with a cancelable progress dialog.
+    Returns {username: room_status}, usernames not checked before a cancel are missing."""
+    statuses = {}
+    if not usernames:
+        return statuses
+
+    prg = xbmcgui.DialogProgress()
+    prg.create(L(30613, "Checking favourites"))
+    with ThreadPoolExecutor(max_workers=FAV_STATUS_WORKERS) as executor:
+        futures = {executor.submit(get_hls_url, user): user for user in usernames}
+        for done, future in enumerate(as_completed(futures), 1):
+            statuses[futures[future]] = future.result()[1]
+            prg.update(int(done * 100 / len(futures)), L(30614, "{0} of {1} checked").format(done, len(futures)))
+            if prg.iscanceled():
+                for f in futures:
+                    f.cancel()
+                break
+    prg.close()
+    return statuses
+
+def set_fav_item_status(li, username, status):
+    """Set label, artwork and plot of a favourite list item from its room status"""
+    tag = li.getVideoInfoTag()
+    if status is None:
+        li.setLabel(username + " (n/a)")
+        tag.setPlot(L(30608, "Could not reach Chaturbate servers. Please try again."))
+        return
+    if status == 'not_found':
+        li.setLabel(username + " (n/a)")
+        tag.setPlot(L(30606, "Username does not exist anymore. If this message persists, this user is safe to delete."))
+        return
+
+    if status == 'public':
+        thumb = THUMB_SQUARE.format(username)
+    else:
+        # Unknown statuses keep their raw value, trimmed for the label
+        li.setLabel(username + " (" + USER_STATES.get(status, str(status)[:6]) + ")")
+        thumb = STATUS_ICONS.get(status, "DefaultVideo.png")
+    li.setArt({'icon': thumb, 'thumb': thumb})
+    tag.setPlot(L(30571, "Status: {0}").format(USER_STATES_NICE.get(status, status)))
 
 def get_catlist():
     # Disect url arguments

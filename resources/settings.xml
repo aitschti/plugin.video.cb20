@@ -3,6 +3,11 @@
     <section id="plugin.video.cb20">
         <category id="favourites" label="30010">
             <group id="1">
+                <setting id="fav_check_online_status" type="boolean" label="30017" help="30018">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
                 <setting id="fav_path_backup" type="path" label="30011" help="30014">
                     <level>0</level>
                     <default/>

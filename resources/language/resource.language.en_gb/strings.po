@@ -42,6 +42,14 @@ msgctxt "#30016"
 msgid "Replaces the current favourites with the backup from the backup folder."
 msgstr ""
 
+msgctxt "#30017"
+msgid "Check online status"
+msgstr ""
+
+msgctxt "#30018"
+msgid "Checks the status of all favourites when opening the list. Takes a moment for long lists."
+msgstr ""
+
 msgctxt "#30020"
 msgid "Thumbnails"
 msgstr ""
@@ -227,7 +235,7 @@ msgid "Show cams by tags for above categories. "
 msgstr ""
 
 msgctxt "#30516"
-msgid "Favourites list. Offline cams will have default picture."
+msgid "Favourites list. The online status is checked when opening the list (can be turned off in settings)."
 msgstr ""
 
 msgctxt "#30517"
@@ -434,6 +442,14 @@ msgctxt "#30580"
 msgid "unknown"
 msgstr ""
 
+msgctxt "#30581"
+msgid "Away"
+msgstr ""
+
+msgctxt "#30582"
+msgid "Group show"
+msgstr ""
+
 msgctxt "#30585"
 msgid "Remove favourite"
 msgstr ""
@@ -512,6 +528,14 @@ msgstr ""
 
 msgctxt "#30612"
 msgid "Deleted {0} thumbnail files and database entries"
+msgstr ""
+
+msgctxt "#30613"
+msgid "Checking favourites"
+msgstr ""
+
+msgctxt "#30614"
+msgid "{0} of {1} checked"
 msgstr ""
 
 msgctxt "#30620"
