@@ -355,7 +355,6 @@ def get_favourites():
         commands.append(('[COLOR orange]' + ADDON_SHORTNAME + ' - ' + L(30586, "Refresh thumbnails") + ' [/COLOR]','RunScript(' + ADDON_NAME + ', ' + str(sys.argv[1]) + ', ctx_thumbnails_delete)'))
         
         li.addContextMenuItems(commands, True)
-        li.setProperty('IsPlayable', 'true')
         items.append((url, li, False))
 
     # Put items to virtual directory listing and set sortings
@@ -515,7 +514,6 @@ def get_roomlist():
                 commands.append(('[COLOR orange]' + ADDON_SHORTNAME + ' - ' + L(30587, "Add as favourite") + ' [/COLOR]','RunScript(' + ADDON_NAME + ', ' + str(sys.argv[1]) + ', add_favourite, ' + room.get('username') + ')'))
                 commands.append(('[COLOR orange]' + ADDON_SHORTNAME + ' - ' + L(30586, "Refresh thumbnails") + ' [/COLOR]','RunScript(' + ADDON_NAME + ', ' + str(sys.argv[1]) + ', ctx_thumbnails_delete)'))
                 li.addContextMenuItems(commands, True)
-                li.setProperty('IsPlayable', 'true')
                 items.append((url, li, False))
         except:
             if keywords:
@@ -675,28 +673,15 @@ def get_bio_context_from_json(b):
 
 
 def play_actor(actor, genre=[""]):
-    """Get playlist for actor/username and add m3u8 to kodi's playlist"""
+    """Start the stream of actor/username in Kodi's player.
+    Cam items are not playable items, so a running stream keeps playing if this cam is not available."""
 
     # Fetch HLS URL and room status
     hls_source, room_status = get_hls_url(actor)
 
-    if room_status == 'not_found':
-        xbmcgui.Dialog().ok(L(30605, "User issue (404 error)"), L(30606, "Username does not exist anymore. If this message persists, this user is safe to delete."))
-        return
-
-    if room_status is None:
-        xbmcgui.Dialog().ok(L(30607, "Connection error"), L(30608, "Could not reach Chaturbate servers. Please try again."))
-        return
-
-    if room_status != 'public':
-        b = fetch_json_from_url(API_ENDPOINT_BIO.format(actor), REQUEST_TIMEOUT) or {}
-        last_broadcast = b.get('time_since_last_broadcast', L(30580, "unknown"))
-        status_nice = USER_STATES_NICE.get(room_status, room_status)
-        xbmcgui.Dialog().ok(L(30570, "User is not available"), L(30571, "Status: {0}").format(status_nice) + "\n" + L(30568, "Last broadcast: {0}").format(last_broadcast))
-        return
-
-    if not hls_source:
-        xbmcgui.Dialog().ok(L(30570, "User is not available"), L(30572, "User is not live at the moment"))
+    error = get_playback_error(actor, hls_source, room_status)
+    if error:
+        xbmcgui.Dialog().ok(*error)
         return
 
     # Fetch bio metadata
@@ -721,10 +706,8 @@ def play_actor(actor, genre=[""]):
         if content:
             srv_sock, play_url = _bind_manifest_socket()
             if srv_sock:
-                li.setPath(play_url)
                 xbmc.log(f"{ADDON_SHORTNAME}: LL-HLS via one-shot server - {play_url}", 1)
-                xbmcplugin.setResolvedUrl(PLUGIN_ID, True, li)
-                xbmc.log(f"{ADDON_SHORTNAME}: setResolvedUrl returned, serving manifest", 1)
+                xbmc.Player().play(play_url, li)
                 # Block main thread here — serve the one request then exit.
                 _serve_manifest_once(srv_sock, content)
                 return
@@ -736,8 +719,26 @@ def play_actor(actor, genre=[""]):
         play_url = hls_source
         xbmc.log(f"{ADDON_SHORTNAME}: HLS play via inputstream.adaptive - {play_url[:80]}", 1)
 
-    li.setPath(play_url)
-    xbmcplugin.setResolvedUrl(PLUGIN_ID, True, li)
+    xbmc.Player().play(play_url, li)
+
+def get_playback_error(actor, hls_source, room_status):
+    """Return (title, message) for the dialog if the actor cannot be played, otherwise None"""
+    if room_status == 'not_found':
+        return L(30605, "User issue (404 error)"), L(30606, "Username does not exist anymore. If this message persists, this user is safe to delete.")
+
+    if room_status is None:
+        return L(30607, "Connection error"), L(30608, "Could not reach Chaturbate servers. Please try again.")
+
+    if room_status != 'public':
+        b = fetch_json_from_url(API_ENDPOINT_BIO.format(actor), REQUEST_TIMEOUT) or {}
+        last_broadcast = b.get('time_since_last_broadcast', L(30580, "unknown"))
+        status_nice = USER_STATES_NICE.get(room_status, room_status)
+        return L(30570, "User is not available"), L(30571, "Status: {0}").format(status_nice) + "\n" + L(30568, "Last broadcast: {0}").format(last_broadcast)
+
+    if not hls_source:
+        return L(30570, "User is not available"), L(30572, "User is not live at the moment")
+
+    return None
 
 
 def fetch_json_from_url(url, timeout):
@@ -865,7 +866,6 @@ def search_actor():
         li.setArt({'icon': THUMB_SQUARE.format(s), 'thumb': THUMB_SQUARE.format(s), 'poster': THUMB_SQUARE.format(s)})
 
         url = sys.argv[0] + '?playactor=' + s
-        li.setProperty('IsPlayable', 'true')
         xbmcplugin.setContent(int(sys.argv[1]), 'videos')
         xbmcplugin.addDirectoryItems(PLUGIN_ID, [(url, li, False)])
         xbmcplugin.endOfDirectory(PLUGIN_ID)
