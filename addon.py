@@ -57,6 +57,9 @@ REQUEST_HEADERS = {
 
 # TLS ciphers offered to the stream CDN, as in Python 3.10+ (without the legacy ciphers of older OpenSSL defaults)
 STREAM_CIPHERS = '@SECLEVEL=2:ECDH+AESGCM:ECDH+CHACHA20:ECDH+AES:DHE+AES:!aNULL:!eNULL:!aDSS:!SHA1:!AESCCM'
+# User agent for the stream CDN: it refuses browser user agents from clients that are no browser,
+# so send the one of Apple's media player, like an iPhone playing the stream
+STREAM_USER_AGENT = 'AppleCoreMedia/1.0.0.21H16 (iPhone; U; CPU OS 17_6 like Mac OS X; en_us)'
 
 # API endpoints
 API_ENDPOINT_BIO     = "https://chaturbate.com/api/biocontext/{0}/"
@@ -615,8 +618,8 @@ def play_actor(actor, genre=[""]):
     li.setProperty('inputstream', 'inputstream.adaptive')
     # The stream token is good for one request only, so Kodi must not probe the URL first
     li.setContentLookup(False)
-    # The CDN refuses a browser user agent from a client that is no browser, so Kodi sends its own
-    headers = {k: v for k, v in REQUEST_HEADERS.items() if k not in ('Accept-Encoding', 'User-Agent')}
+    headers = {k: v for k, v in REQUEST_HEADERS.items() if k != 'Accept-Encoding'}
+    headers['User-Agent'] = STREAM_USER_AGENT
     # Kodi's curl option, not a header: the CDN also refuses clients that offer outdated TLS ciphers (Kodi 21)
     headers['sslcipherlist'] = STREAM_CIPHERS
     headers = urllib.parse.urlencode(headers)

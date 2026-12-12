@@ -2,7 +2,7 @@
 
 A kodi plugin for streaming cams from chaturbate.com. Works with Kodi 21 and newer.
 
-> **Note (December 2026):** since December 11, 2026 the stream servers (live.mmcdn.com) answer with HTTP 403 unless the request comes over HTTP/2, with browser-like request headers and from a client that offers only modern TLS ciphers. Kodi's own user agent is refused as well. Clients that still offer the legacy ciphers of older OpenSSL defaults, as Kodi 21's network library does, are refused even over HTTP/2. The add-on therefore hands the stream to inputstream.adaptive, which loads it through Kodi's network library over HTTP/2 with the add-on's headers and a modern cipher list (Kodi's `sslcipherlist` option).
+> **Note (December 2026):** since December 11, 2026 the stream servers (live.mmcdn.com) answer with HTTP 403 unless the request comes over HTTP/2, with browser-like request headers and from a client that offers only modern TLS ciphers. Clients that still offer the legacy ciphers of older OpenSSL defaults, as Kodi 21's network library does, are refused even over HTTP/2. The add-on therefore hands the stream to inputstream.adaptive, which loads it through Kodi's network library over HTTP/2 with the add-on's headers and a modern cipher list (Kodi's `sslcipherlist` option). Since December 12 the servers also refuse browser user agents from clients that are no browser, so the add-on sends the user agent of Apple's media player (AppleCoreMedia) for the stream.
 
 Tested on Android (Fire TV) and Windows, should work fine with other Linux systems. Not available in a kodi repository, so use "Install from ZIP" in kodi and point to the zip file to install (Allow install from unknown source under Settings > System > Add-ons Unknown sources).
 
