@@ -10,7 +10,6 @@ import sqlite3
 import re
 import html
 import math
-import socket
 import urllib.request
 import urllib.parse
 import urllib.error
@@ -111,93 +110,6 @@ SITE_TAGS = ((L(30520, "Tags - Featured"), 'taglist', ""),
 SITE_TOOLS = ((L(30530, "Backup Favourites"), "tool=fav-backup", L(30533, "Backup favourites (Set backup location in settings first). \nExisting favourites file will be overwritten without warning.")),
               (L(30531, "Restore Favourites"), "tool=fav-restore", L(30534, "Restore your favourites from backup location.")),
               (L(30532, "Delete Thumbnails"), "tool=thumbnails-delete", L(30535, "Delete cached chaturbate related thumbnail files and database entries.")))
-
-# LL-HLS manifest handling
-#
-# CDN JWT token on llhls.m3u8 is single-use and fingerprint-validated.
-# The first Python urllib fetch succeeds; the token is then burned — any
-# subsequent fetch (e.g. by inputstream.adaptive) returns 403.
-#
-# Solution: pre-fetch the manifest ourselves, rewrite URIs to absolute,
-# then serve it once via a one-shot localhost HTTP server that shuts itself
-# down immediately after serving one request. No lingering threads.
-
-
-def _bind_manifest_socket():
-    """Bind a listening socket on a free port. Returns (socket, url) or (None, None)."""
-    for port in range(34521, 34526):
-        srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        try:
-            srv.bind(('127.0.0.1', port))
-            srv.listen(4)
-            srv.settimeout(5)
-            xbmc.log(f"{ADDON_SHORTNAME}: manifest socket bound on 127.0.0.1:{port}", 1)
-            return srv, f'http://127.0.0.1:{port}/{ADDON_SHORTNAME}_manifest.m3u8'
-        except OSError:
-            srv.close()
-    xbmc.log(f"{ADDON_SHORTNAME}: manifest socket bind failed — all ports 34521-34525 in use",
-             level=xbmc.LOGERROR)
-    return None, None
-
-
-def _serve_manifest_once(srv_sock, content):
-    """Serve manifest to every inbound connection until a 5-second idle silence."""
-    response = (
-        b'HTTP/1.1 200 OK\r\n'
-        b'Content-Type: application/vnd.apple.mpegurl\r\n'
-        b'Content-Length: ' + str(len(content)).encode() + b'\r\n'
-        b'Cache-Control: no-cache\r\n'
-        b'Connection: close\r\n'
-        b'\r\n'
-        + content.encode('utf-8')
-    )
-    try:
-        while True:
-            try:
-                conn, _ = srv_sock.accept()
-            except socket.timeout:
-                break
-            try:
-                conn.settimeout(5)
-                conn.recv(4096)  # drain request headers
-                conn.sendall(response)
-            except Exception:
-                pass
-            finally:
-                conn.close()
-    finally:
-        srv_sock.close()
-
-
-def _fetch_manifest_content(url):
-    """Fetch LL-HLS master manifest and rewrite all relative URIs to absolute."""
-    from urllib.parse import urljoin
-    req = urllib.request.Request(url, headers={**REQUEST_HEADERS, 'Accept': '*/*'})
-    try:
-        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
-            raw = resp.read()
-            if 'gzip' in (resp.headers.get('Content-Encoding') or '').lower():
-                import gzip
-                raw = gzip.decompress(raw)
-    except Exception as e:
-        xbmc.log(f"{ADDON_SHORTNAME}: manifest fetch failed: {repr(e)}", level=xbmc.LOGERROR)
-        return None
-
-    def make_absolute(line):
-        # Rewrite quoted URI="..." attributes (EXT-X-MEDIA, EXT-X-MAP, etc.)
-        line = re.sub(
-            r'URI="([^"]*)"',
-            lambda m: f'URI="{urljoin(url, m.group(1))}"' if not m.group(1).startswith('http') else m.group(0),
-            line
-        )
-        # Rewrite bare URI lines (variant/chunklist paths not starting with #)
-        if not line.startswith('#') and line.strip() and not line.startswith('http'):
-            line = urljoin(url, line.strip())
-        return line
-
-    lines = raw.decode('utf-8', errors='replace').splitlines()
-    return '\n'.join(make_absolute(l) for l in lines)
 
 def evaluate_request():
     """Evaluate what has been picked in Kodi"""
@@ -698,26 +610,14 @@ def play_actor(actor, genre=[""]):
     li.setMimeType('application/vnd.apple.mpegurl')
 
     li.setProperty('inputstream', 'inputstream.adaptive')
+    # The stream token is good for one request only, so Kodi must not probe the URL first
+    li.setContentLookup(False)
+    # The CDN refuses Kodi's own user agent, send the add-on's request headers instead
+    headers = urllib.parse.urlencode({k: v for k, v in REQUEST_HEADERS.items() if k != 'Accept-Encoding'})
+    li.setProperty('inputstream.adaptive.manifest_headers', headers)
+    li.setProperty('inputstream.adaptive.stream_headers', headers)
 
-    if 'llhls' in hls_source:
-        content = _fetch_manifest_content(hls_source)
-        if content:
-            srv_sock, play_url = _bind_manifest_socket()
-            if srv_sock:
-                xbmc.log(f"{ADDON_SHORTNAME}: LL-HLS via one-shot server - {play_url}", 1)
-                xbmc.Player().play(play_url, li)
-                # Block main thread here — serve the one request then exit.
-                _serve_manifest_once(srv_sock, content)
-                return
-            else:
-                play_url = hls_source  # socket bind failed, try direct
-        else:
-            play_url = hls_source  # manifest fetch failed, try direct
-    else:
-        play_url = hls_source
-        xbmc.log(f"{ADDON_SHORTNAME}: HLS play via inputstream.adaptive - {play_url[:80]}", 1)
-
-    xbmc.Player().play(play_url, li)
+    xbmc.Player().play(hls_source, li)
 
 def get_playback_error(actor, hls_source, room_status):
     """Return (title, message) for the dialog if the actor cannot be played, otherwise None"""
