@@ -615,8 +615,8 @@ def play_actor(actor, genre=[""]):
     li.setProperty('inputstream', 'inputstream.adaptive')
     # The stream token is good for one request only, so Kodi must not probe the URL first
     li.setContentLookup(False)
-    # The CDN refuses Kodi's own user agent, send the add-on's request headers instead
-    headers = {k: v for k, v in REQUEST_HEADERS.items() if k != 'Accept-Encoding'}
+    # The CDN refuses a browser user agent from a client that is no browser, so Kodi sends its own
+    headers = {k: v for k, v in REQUEST_HEADERS.items() if k not in ('Accept-Encoding', 'User-Agent')}
     # Kodi's curl option, not a header: the CDN also refuses clients that offer outdated TLS ciphers (Kodi 21)
     headers['sslcipherlist'] = STREAM_CIPHERS
     headers = urllib.parse.urlencode(headers)
