@@ -3,7 +3,7 @@
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <!-- Other dependencies -->
-        <import addon="inputstream.adaptive" version="22.0.0"/>
+        <import addon="inputstream.adaptive" version="21.0.0"/>
     </requires>
     <extension point="xbmc.python.pluginsource" library="addon.py">
         <provides>video</provides>
@@ -21,22 +21,22 @@
         <forum></forum>
         <website></website>
         <email>burnermail2@posteo.de</email>
-        <summary lang="en_GB">Chaturbate for Kodi 22+</summary>
-        <summary lang="de_DE">Chaturbate für Kodi 22+</summary>
-        <summary lang="es_ES">Chaturbate para Kodi 22+</summary>
-        <summary lang="fr_FR">Chaturbate pour Kodi 22+</summary>
-        <summary lang="it_IT">Chaturbate per Kodi 22+</summary>
-        <summary lang="pt_BR">Chaturbate para Kodi 22+</summary>
-        <summary lang="nl_NL">Chaturbate voor Kodi 22+</summary>
-        <summary lang="pl_PL">Chaturbate dla Kodi 22+</summary>
-        <description lang="en_GB">Chaturbate streaming for Kodi 22+</description>
-        <description lang="de_DE">Chaturbate streaming für Kodi 22+</description>
-        <description lang="es_ES">Chaturbate streaming para Kodi 22+</description>
-        <description lang="fr_FR">Streaming Chaturbate pour Kodi 22+</description>
-        <description lang="it_IT">Streaming Chaturbate per Kodi 22+</description>
-        <description lang="pt_BR">Streaming Chaturbate para Kodi 22+</description>
-        <description lang="nl_NL">Chaturbate streaming voor Kodi 22+</description>
-        <description lang="pl_PL">Streaming Chaturbate dla Kodi 22+</description>
+        <summary lang="en_GB">Chaturbate for Kodi 21+</summary>
+        <summary lang="de_DE">Chaturbate für Kodi 21+</summary>
+        <summary lang="es_ES">Chaturbate para Kodi 21+</summary>
+        <summary lang="fr_FR">Chaturbate pour Kodi 21+</summary>
+        <summary lang="it_IT">Chaturbate per Kodi 21+</summary>
+        <summary lang="pt_BR">Chaturbate para Kodi 21+</summary>
+        <summary lang="nl_NL">Chaturbate voor Kodi 21+</summary>
+        <summary lang="pl_PL">Chaturbate dla Kodi 21+</summary>
+        <description lang="en_GB">Chaturbate streaming for Kodi 21+</description>
+        <description lang="de_DE">Chaturbate streaming für Kodi 21+</description>
+        <description lang="es_ES">Chaturbate streaming para Kodi 21+</description>
+        <description lang="fr_FR">Streaming Chaturbate pour Kodi 21+</description>
+        <description lang="it_IT">Streaming Chaturbate per Kodi 21+</description>
+        <description lang="pt_BR">Streaming Chaturbate para Kodi 21+</description>
+        <description lang="nl_NL">Chaturbate streaming voor Kodi 21+</description>
+        <description lang="pl_PL">Streaming Chaturbate dla Kodi 21+</description>
         <disclaimer lang="en_GB">(c) 2026 aitschti</disclaimer>
         <disclaimer lang="de_DE">(c) 2026 aitschti</disclaimer>
         <disclaimer lang="es_ES">(c) 2026 aitschti</disclaimer>

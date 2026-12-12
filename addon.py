@@ -55,6 +55,9 @@ REQUEST_HEADERS = {
     'Accept-Encoding': 'gzip, deflate',
 }
 
+# TLS ciphers offered to the stream CDN, as in Python 3.10+ (without the legacy ciphers of older OpenSSL defaults)
+STREAM_CIPHERS = '@SECLEVEL=2:ECDH+AESGCM:ECDH+CHACHA20:ECDH+AES:DHE+AES:!aNULL:!eNULL:!aDSS:!SHA1:!AESCCM'
+
 # API endpoints
 API_ENDPOINT_BIO     = "https://chaturbate.com/api/biocontext/{0}/"
 API_ENDPOINT_TAGLIST = "https://chaturbate.com/api/ts/hashtags/tag-table-data/?g={0}&page={1}&limit={2}&sort={3}"
@@ -613,7 +616,10 @@ def play_actor(actor, genre=[""]):
     # The stream token is good for one request only, so Kodi must not probe the URL first
     li.setContentLookup(False)
     # The CDN refuses Kodi's own user agent, send the add-on's request headers instead
-    headers = urllib.parse.urlencode({k: v for k, v in REQUEST_HEADERS.items() if k != 'Accept-Encoding'})
+    headers = {k: v for k, v in REQUEST_HEADERS.items() if k != 'Accept-Encoding'}
+    # Kodi's curl option, not a header: the CDN also refuses clients that offer outdated TLS ciphers (Kodi 21)
+    headers['sslcipherlist'] = STREAM_CIPHERS
+    headers = urllib.parse.urlencode(headers)
     li.setProperty('inputstream.adaptive.manifest_headers', headers)
     li.setProperty('inputstream.adaptive.stream_headers', headers)
 
