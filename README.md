@@ -2,7 +2,9 @@
 
 A kodi plugin for streaming cams from chaturbate.com.
 
-> **Note (December 2026): streams currently play with Kodi 22 only.** Since December 11, 2026 the stream servers refuse the connections made by Kodi 21 (HTTP 403). We are still looking for a way to get Kodi 21 working again, so this is work in progress. Until then, please use Kodi 22.
+> **Note (December 2026): streams currently play with Kodi 22 only.** This is work in progress: we are still looking for a way to get Kodi 21 working again. Until then, please use Kodi 22.
+>
+> What we know so far: since December 11, 2026 the stream servers (live.mmcdn.com) answer the stream playlist request with HTTP 403 unless it comes over HTTP/2 with browser-like request headers. Requests over HTTP/1.1 or with Kodi's own user agent are refused. The add-on now hands the stream to inputstream.adaptive, which loads it through Kodi's network library over HTTP/2 with the add-on's headers. Kodi 21 does the same, but still gets 403. The difference we found is the encryption library: Kodi 21 is built with OpenSSL 1.1.1, Kodi 22 with OpenSSL 3.5. Which detail of the connection the server checks is not known yet, and an add-on cannot replace this library.
 
 Tested on Android (Fire TV) and Windows, should work fine with other Linux systems. Not available in a kodi repository, so use "Install from ZIP" in kodi and point to the zip file to install (Allow install from unknown source under Settings > System > Add-ons Unknown sources).
 
