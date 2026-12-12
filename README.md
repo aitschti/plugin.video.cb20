@@ -1,6 +1,8 @@
 # plugin.video.cb20
 
-A kodi plugin for streaming cams from chaturbate.com. Works with Kodi 22 and newer.
+A kodi plugin for streaming cams from chaturbate.com.
+
+> **Note (December 2026): streams currently play with Kodi 22 only.** Since December 11, 2026 the stream servers refuse the connections made by Kodi 21 (HTTP 403). We are still looking for a way to get Kodi 21 working again, so this is work in progress. Until then, please use Kodi 22.
 
 Tested on Android (Fire TV) and Windows, should work fine with other Linux systems. Not available in a kodi repository, so use "Install from ZIP" in kodi and point to the zip file to install (Allow install from unknown source under Settings > System > Add-ons Unknown sources).
 
